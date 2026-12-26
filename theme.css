@@ -237,9 +237,9 @@
 	/* Atelier palette — light scheme (OpenShip light). */
 	--hyp-canvas: #f9f9f9;
 	--hyp-content: #ffffff;
-	--hyp-sidebar: #f4f4f5;
-	--hyp-sidebar-border: #e4e4e7;
-	--hyp-sidebar-shadow: inset -1px 0 0 rgb(0 0 0 / 0.03), 8px 0 24px -22px rgb(0 0 0 / 0.14);
+	--hyp-sidebar: #fafafb;
+	--hyp-sidebar-border: #e9e9ec;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(0 0 0 / 0.03), 12px 0 28px -22px rgb(0 0 0 / 0.16);
 	--hyp-surface: #ffffff;
 	--hyp-media: #0a0a0a;
 	--hyp-skeleton: #ececee;
@@ -293,9 +293,14 @@
 	--hyp-ui-weight: 400;
 	--hyp-ui-emphasis: 600;
 	--hyp-ui-selected: 500;
+	--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.7) 0%, rgb(255 255 255 / 0) 22%);
+	--hyp-sidebar-active: #efeff2;
+	--hyp-sidebar-active-border: rgb(0 0 0 / 0.04);
+	--hyp-content-glow: radial-gradient(900px 420px at 92% -10%, rgb(99 102 241 / 0.05), transparent 70%);
+	--hyp-card-shadow-hover: 0 4px 14px rgb(0 0 0 / 0.08);
 	--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 
-	/* OpenShip type: Gellix interface/display, compact 14px controls, 17px reading text. */
+	/* OpenShip type: Gellix interface/display, compact 14px controls, 14px reading text. */
 	--primitive-font-family-sans-serif: "Gellix", "SF Arabic", system-ui, -apple-system, sans-serif;
 	--primitive-font-family-serif: "Gellix", "SF Arabic", system-ui, -apple-system, sans-serif;
 	--primitive-font-family-mono: "JetBrains Mono", "Fira Code", "Niphra Mono", Menlo, Consolas, monospace;
@@ -329,13 +334,13 @@
 	--semantic-typography-ui-secondary-line-height: 1.428571;
 	--semantic-typography-ui-tertiary-font-size: 0.8125rem;
 	--semantic-typography-ui-tertiary-line-height: 1.538462;
-	--semantic-typography-prose-primary-font-size: 0.9375rem;
-	--semantic-typography-prose-primary-line-height: 1.6;
+	--semantic-typography-prose-primary-font-size: 0.875rem;
+	--semantic-typography-prose-primary-line-height: 1.4;
 	--semantic-typography-prose-primary-letter-spacing: -0.001em;
-	--semantic-typography-prose-secondary-font-size: 0.875rem;
-	--semantic-typography-prose-secondary-line-height: 1.5;
-	--semantic-typography-code-primary-font-size: 0.875rem;
-	--semantic-typography-code-secondary-font-size: 0.875rem;
+	--semantic-typography-prose-secondary-font-size: 0.8125rem;
+	--semantic-typography-prose-secondary-line-height: 1.4;
+	--semantic-typography-code-primary-font-size: 0.8125rem;
+	--semantic-typography-code-secondary-font-size: 0.75rem;
 	--semantic-font-weight-emphasis: var(--hyp-ui-emphasis);
 	--semantic-font-weight-ui-emphasis: var(--hyp-ui-emphasis);
 	--semantic-font-weight-ui-selected: var(--hyp-ui-selected);
@@ -405,9 +410,9 @@
 		/* Atelier palette — dark scheme (OpenShip dark/dim). */
 		--hyp-canvas: #050506;
 		--hyp-content: #0c0c0d;
-		--hyp-sidebar: #2a2a30;
-		--hyp-sidebar-border: #41414a;
-		--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.05), 10px 0 28px -24px rgb(0 0 0 / 0.72);
+		--hyp-sidebar: #383840;
+		--hyp-sidebar-border: #4a4a53;
+		--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06), 12px 0 30px -22px rgb(0 0 0 / 0.7);
 		--hyp-surface: #141415;
 		--hyp-media: #000000;
 		--hyp-skeleton: #1d1d20;
@@ -431,8 +436,8 @@
 		--hyp-border-soft: #27272b;
 		--hyp-border-edge: rgb(255 255 255 / 0.09);
 		--hyp-text: #f4f4f5;
-		--hyp-text-secondary: #a1a1aa;
-		--hyp-link: #60a5fa;
+		--hyp-text-secondary: #b0b0ba;
+		--hyp-link: #70b3ff;
 		--hyp-positive: #34d399;
 		--hyp-warning: #fbbf24;
 		--hyp-negative: #f87171;
@@ -462,6 +467,13 @@
 		--hyp-ui-emphasis: 600;
 		--hyp-ui-selected: 500;
 		--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+		--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 24%);
+		--hyp-sidebar-active: #45454f;
+		--hyp-sidebar-active-border: rgb(255 255 255 / 0.07);
+		--hyp-content-glow:
+			radial-gradient(1000px 480px at 88% -12%, rgb(99 102 241 / 0.12), transparent 70%),
+			radial-gradient(800px 380px at 0% 110%, rgb(59 130 246 / 0.05), transparent 72%);
+		--hyp-card-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.45);
 	}
 
 	:root:not([data-color-scheme]) {
@@ -526,9 +538,9 @@
 	/* Atelier palette — dark scheme (explicit choice). */
 	--hyp-canvas: #050506;
 	--hyp-content: #0c0c0d;
-	--hyp-sidebar: #2a2a30;
-	--hyp-sidebar-border: #41414a;
-	--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.05), 10px 0 28px -24px rgb(0 0 0 / 0.72);
+	--hyp-sidebar: #383840;
+	--hyp-sidebar-border: #4a4a53;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06), 12px 0 30px -22px rgb(0 0 0 / 0.7);
 	--hyp-surface: #141415;
 	--hyp-media: #000000;
 	--hyp-skeleton: #1d1d20;
@@ -552,8 +564,8 @@
 	--hyp-border-soft: #27272b;
 	--hyp-border-edge: rgb(255 255 255 / 0.09);
 	--hyp-text: #f4f4f5;
-	--hyp-text-secondary: #a1a1aa;
-	--hyp-link: #60a5fa;
+	--hyp-text-secondary: #b0b0ba;
+	--hyp-link: #70b3ff;
 	--hyp-positive: #34d399;
 	--hyp-warning: #fbbf24;
 	--hyp-negative: #f87171;
@@ -583,6 +595,13 @@
 	--hyp-ui-emphasis: 600;
 	--hyp-ui-selected: 500;
 	--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+	--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 24%);
+	--hyp-sidebar-active: #45454f;
+	--hyp-sidebar-active-border: rgb(255 255 255 / 0.07);
+	--hyp-content-glow:
+		radial-gradient(1000px 480px at 88% -12%, rgb(99 102 241 / 0.12), transparent 70%),
+		radial-gradient(800px 380px at 0% 110%, rgb(59 130 246 / 0.05), transparent 72%);
+	--hyp-card-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.45);
 }
 
 :root[data-color-scheme="dark"] {
@@ -642,25 +661,44 @@
 	--semantic-shadow-sticky: var(--hyp-shadow-sticky);
 }
 
-/* Panel separation: OpenShip-style neutral side panels against a clean main pane. */
+/* Panel separation: airy OpenShip-style side panels, defined by edge, sheen and soft depth. */
 #root [class*="coding_main"] {
 	background-color: var(--hyp-content);
+	background-image: var(--hyp-content-glow);
 }
 
 #root aside,
 #root [class*="coding_sidebar"] {
 	background-color: var(--hyp-sidebar);
+	background-image: var(--hyp-sidebar-sheen);
 	border-right: 1px solid var(--hyp-sidebar-border);
 	box-shadow: var(--hyp-sidebar-shadow);
 }
 
-/* Reading surface keeps OpenShip's 17px assistant text. */
-#root [class*="prose-module_root"] {
-	--semantic-typography-prose-primary-font-size: 0.9375rem;
-	--semantic-typography-prose-primary-line-height: 1.6;
+#root aside [class*="rail_line"] {
+	transition:
+		background-color 0.14s ease,
+		color 0.14s ease;
 }
 
-/* Quiet polish for native controls and selection. */
+#root aside [class*="rail_line"]:has(a[aria-current="page"]) {
+	background-color: var(--hyp-sidebar-active);
+	box-shadow: inset 0 0 0 1px var(--hyp-sidebar-active-border);
+}
+
+/* Reading surface: compact 14px assistant text at 1.4 line height; 12px inline code. */
+#root [class*="prose-module_root"] {
+	--semantic-typography-prose-primary-font-size: 0.875rem;
+	--semantic-typography-prose-primary-line-height: 1.4;
+}
+
+#root [class*="inline-code-module_root"] {
+	border-radius: calc(var(--semantic-dimension-radius-small) / 2);
+	font-size: 0.75rem;
+	line-height: 1.4;
+}
+
+/* Quiet polish for native controls, scrollbars and selection. */
 ::selection {
 	background: var(--hyp-selection-bg);
 	color: var(--hyp-selection-fg);
@@ -669,10 +707,31 @@
 html {
 	accent-color: var(--hyp-link);
 	scrollbar-color: var(--hyp-scrollbar) transparent;
+	scrollbar-width: thin;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 	font-kerning: normal;
 	font-variant-ligatures: common-ligatures contextual;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--hyp-scrollbar);
+	background-clip: content-box;
+	border: 3px solid transparent;
+	border-radius: var(--semantic-dimension-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: var(--semantic-color-border-primary);
 }
 
 /* Aesthetic polish: OpenShip-like quiet depth and interaction cues. */
@@ -682,6 +741,14 @@ html {
 
 #root [class*="file-card-module_root"] {
 	box-shadow: var(--hyp-card-shadow);
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+#root [class*="file-card-module_root"]:hover {
+	border-color: var(--semantic-color-border-primary);
+	box-shadow: var(--hyp-card-shadow-hover);
 }
 
 #root [class*="message-module_bubble"] {
@@ -697,7 +764,7 @@ html {
 }
 
 #root [class*="composer-module_inputGroup"]:focus-within {
-	border-color: var(--semantic-color-focus-ring);
+	border-color: var(--semantic-color-border-primary);
 	box-shadow: 0 0 0 var(--semantic-dimension-border-width-focus-halo) var(--semantic-color-focus-halo);
 }
 
@@ -713,7 +780,9 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	#root [class*="composer-module_inputGroup"] {
+	#root [class*="composer-module_inputGroup"],
+	#root [class*="file-card-module_root"],
+	#root aside [class*="rail_line"] {
 		transition: none;
 	}
 }

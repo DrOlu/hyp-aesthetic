@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2] — 2026-12-26
+
+- **Assistant reading type:** prose 15px → **14px**, line height 1.6 → **1.4** (19.6px); inline code **12px** (6px radius); prose secondary 13px; code blocks 13px.
+- **Side panels two shades lighter again:** light `#f4f4f5` → `#fafafb` (`#e9e9ec` edge), dark `#2a2a30` → `#383840` (`#4a4a53` edge).
+- **Panel polish:** subtle vertical sheen, layered edge shadow, selected-row neutral pill with hairline ring, nav transitions.
+- **General polish:** subtle indigo/blue main-pane glow in dark mode, file-card hover lift, thin rounded scrollbars, softer composer focus, balanced headings, tabular numbers; reduced-motion respected.
+- 8 unit tests + page test pass.
+
 ## [0.2.1] — 2026-12-26
 
 - **Lighter side panels:** light `#ebebee` → `#f4f4f5`, dark `#1f1f23` → `#2a2a30`, with softer borders/shadows and slightly stronger neutral hover/selected fills.

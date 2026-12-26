@@ -7,8 +7,8 @@ Atelier retunes Pi Roam's design tokens and layers a small set of panel and typo
 ## What it changes
 
 ### OpenShip look and feel
-- **Light:** `#f9f9f9` page, white main pane, `#f4f4f5` side panels with a `#e4e4e7` edge and soft shadow, white dialogs/cards, `#f4f4f5` filled fields and a gentle black pill language for primary actions and switches.
-- **Dark:** `#050506` canvas, `#0c0c0d` main pane, `#2a2a30` side panels, `#141415` surfaces, white primary/selected controls with dark text, and near-black filled fields.
+- **Light:** `#f9f9f9` page, white main pane, `#fafafb` side panels with a `#e9e9ec` edge, soft sheen and soft shadow, white dialogs/cards, `#f4f4f5` filled fields and a gentle black pill language for primary actions and switches.
+- **Dark:** `#050506` canvas, `#0c0c0d` main pane, `#383840` side panels, `#141415` surfaces, white primary/selected controls with dark text, and near-black filled fields.
 - **Status colours:** Tailwind-like emerald, amber, red, blue and violet/indigo accents, with an indigo selection wash.
 - **Geometry:** 12px controls/cards and 16px large surfaces, matching OpenShip's rounded controls; OpenShip-style layered popup/dropdown shadows and a minimal sticky shadow.
 - **Side panels:** kept visually separate from the main pane on wide screens; narrow layouts that hide the sidebar keep the full-width main pane.
@@ -16,13 +16,15 @@ Atelier retunes Pi Roam's design tokens and layers a small set of panel and typo
 ### Font: Gellix
 - **Gellix** (OpenShip's interface font, from `cdn.oblien.com/fonts`) is bundled offline in `fonts/` at weights 400, 500, 600 and 700 and loaded through `FontFace` with `?url` assets.
 - Headings: Gellix 600 with tight tracking.
-- Controls and labels: 14px Gellix 500; supporting metadata: 13px; body 16px Gellix 400; assistant replies 15px at 1.6 line height; inline code 14px.
+- Controls and labels: 14px Gellix 500; supporting metadata: 13px; body 16px Gellix 400; assistant replies 14px at 1.4 line height; secondary prose 13px; inline code 12px; code blocks 13px.
 - Code keeps the OpenShip mono stack: JetBrains Mono → Fira Code → Niphra Mono → Menlo.
 
 ### Quiet polish
-- Message bubbles round to 16px with a hairline edge and soft shadow; file cards cast a quiet lift.
-- Composer focus stays calm with a 3px halo; active tabs blend into the surface with a clean underline.
-- Headings balance their wraps; tables and timestamps use tabular figures; reduced-motion users get no transition.
+- Side panels carry a subtle vertical sheen, a hairline edge and layered shadow; the selected row becomes a soft tonic pill.
+- The main pane has a barely-there indigo/blue glow in dark mode; active tabs blend into the surface with a clean underline.
+- Message bubbles round to 16px with a hairline edge and soft shadow; file cards lift and outline on hover.
+- Composer focus stays calm with a 3px halo; headings balance their wraps; tables and timestamps use tabular figures.
+- Thin rounded scrollbars; reduced-motion users get no transitions.
 
 ### Contrast
 - Primary and sidebar text reach WCAG AAA in both schemes; secondary text and links meet AA on the canvas and side panels.
