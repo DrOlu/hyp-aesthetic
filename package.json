@@ -1,7 +1,7 @@
 {
 	"name": "hyp-aesthetic",
-	"version": "0.1.0",
-	"description": "A calm, high-contrast editorial theme for Pi Roam — warm paper in light mode, deep ink in dark mode, a petrol-blue accent, softer elevation and clearer focus, applied through Pi Roam's semantic tokens.",
+	"version": "0.1.1",
+	"description": "A calm, high-contrast editorial theme for Pi Roam — warm paper in light mode, deep ink in dark mode, clearly separated side panels and Niphra Serif titles, applied through Pi Roam's semantic tokens.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",

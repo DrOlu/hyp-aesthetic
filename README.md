@@ -2,16 +2,26 @@
 
 A calm, high-contrast editorial theme for Pi Roam.
 
-Atelier retunes Pi Roam's semantic design tokens through the plugin's web facet: warm paper surfaces in light mode, deep ink-navy surfaces in dark mode, a petrol-blue accent, softer elevation and clearer focus states. It replaces no host layouts or controls, so every screen, dialog and plugin pane keeps working with its own Elanor components and semantic tokens.
+Atelier retunes Pi Roam's design tokens and layers a small set of panel and typography rules through its web facet. It keeps every host layout and Elanor component intact while giving the app clearer structure: a paper-like main pane, distinct side panels, warm light and deep ink dark schemes, and cleaner typography.
 
 ## What it changes
 
-- **Light scheme** — warm ivory canvas, near-white raised surfaces, ink text, warm taupe borders and a deep petrol-blue accent.
-- **Dark scheme** — ink-navy canvas, elevated slate surfaces, warm off-white text, muted blue-grey borders and a luminous aqua-blue accent.
-- **Contrast** — every core text pair is WCAG AA or better; body text is AAA-level in both schemes. Buttons and selected fills keep at least 4.7:1 with their on-fill text.
-- **Elevation** — shorter, softer popup and sticky shadows tuned per scheme.
-- **Polish** — accent-colored native controls, matching scrollbars, a scheme-aware text selection color and antialiased type rendering. No motion is added and no colors are applied to images or media.
-- **Host compatibility** — only CSS custom properties from Pi Roam's semantic token system and its primitive color ramps are overridden. Both the data-color-scheme attribute and prefers-color-scheme are handled.
+### Side panels and main pane
+- **Light:** warm sand app canvas (`#F1ECE2`), a paper main pane (`#FBFAF6`), and warm-stone sidebars (`#E8E1D4`) with a taupe edge (`#C8BCAA`) and a soft cast shadow.
+- **Dark:** ink canvas (`#080D13`), a deep ink-navy main pane (`#0B1118`), and elevated slate sidebars (`#1B2837`) with a blue-slate edge (`#354A63`) and a quiet shadow.
+- Sidebars are targeted through the app's sidebar and `<aside>` surfaces, so they stand apart from the middle pane on every screen that shows them. Narrow layouts that hide the sidebar keep the full-width paper main pane.
+
+### Typography
+- **Titles:** app headings use Niphra Serif at weight 600 with tighter tracking, matching Pi Roam's editorial voice.
+- **UI text:** Niphra Sans at weight 430 with slightly larger secondary and tertiary sizes, stronger labels and a touch of tracking for small text.
+- **Reading text:** prose at 17px with 1.6 line height for comfortable long answers, tables and reports.
+- **Finishing:** normal kerning, common/contextual ligatures and antialiased rendering; Niphra Mono remains for code.
+
+### Contrast and color
+- Core text reaches WCAG AAA in both schemes; sidebar text reaches AAA too (12.8:1 light, 14.1:1 dark).
+- Secondary text, links, status colors, buttons and selected fills meet WCAG AA on the main pane and sidebars.
+- Control borders meet 3:1; a tinted primitive palette covers accents, status colors, code tokens and data-visualization fills.
+- Soft layered popup/sticky shadows, scheme-aware text selection, accent-colored native controls and scrollbars. No motion is added and no colour filters are applied to images or media.
 
 ## Install
 
@@ -25,7 +35,7 @@ From npm:
     pi-roam plugin install hyp-aesthetic
     pi-roam apply
 
-Turn it off on the Plugins page (or with pi-roam plugin off hyp.aesthetic) to return to the stock Pi Roam palette.
+Turn it off on the Plugins page (or with pi-roam plugin off hyp.aesthetic) to return to the stock Pi Roam palette and typography.
 
 ## Verify
 
@@ -40,7 +50,7 @@ Turn it off on the Plugins page (or with pi-roam plugin off hyp.aesthetic) to re
 | plugin.json | Plugin identity and description. |
 | plugin.ts | Plugin name hyp.aesthetic. |
 | web.tsx | Web facet; imports theme.css and contributes translations. |
-| theme.css | Atelier palette, semantic token mapping and light/dark blocks. |
+| theme.css | Atelier palette, semantic token mapping, panel surfaces and typography. |
 | messages.ts | Display name translation. |
 | contract.ts | Exported palette constants used by the contrast tests. |
-| test/ | Unit contrast checks and a page-load smoke test. |
+| test/ | WCAG contrast, panel/typography structure checks and a page-load smoke test. |

@@ -5,6 +5,9 @@ export const AESTHETIC_PLUGIN = aestheticPlugin.name;
 
 export type SchemePalette = {
 	canvas: string;
+	content: string;
+	sidebar: string;
+	sidebarBorder: string;
 	surface: string;
 	text: string;
 	textSecondary: string;
@@ -21,7 +24,10 @@ export type SchemePalette = {
 
 export const PALETTE: { light: SchemePalette; dark: SchemePalette } = {
 	light: {
-		canvas: "#F6F4EE",
+		canvas: "#F1ECE2",
+		content: "#FBFAF6",
+		sidebar: "#E8E1D4",
+		sidebarBorder: "#C8BCAA",
 		surface: "#FCFBF8",
 		text: "#17212E",
 		textSecondary: "#4C5768",
@@ -36,7 +42,10 @@ export const PALETTE: { light: SchemePalette; dark: SchemePalette } = {
 		border: "#8B8475",
 	},
 	dark: {
-		canvas: "#0D131B",
+		canvas: "#080D13",
+		content: "#0B1118",
+		sidebar: "#1B2837",
+		sidebarBorder: "#354A63",
 		surface: "#141C27",
 		text: "#F4F1E9",
 		textSecondary: "#BAC5D2",

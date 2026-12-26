@@ -231,7 +231,7 @@
 	--primitive-color-data-viz-1000: oklch(78.00% 0.012 85);
 
 	/* Atelier palette — light scheme. */
-	--hyp-canvas: #f6f4ee;
+	--hyp-canvas: #f1ece2;
 	--hyp-surface: #fcfbf8;
 	--hyp-media: #0c1219;
 	--hyp-skeleton: #e7e2d8;
@@ -282,6 +282,13 @@
 	--hyp-selection-bg: #bce0e9;
 	--hyp-selection-fg: #0e2430;
 	--hyp-scrollbar: #b4ac9e;
+	--hyp-sidebar: #e8e1d4;
+	--hyp-content: #fbfaf6;
+	--hyp-sidebar-border: #c8bcaa;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(23 33 46 / 0.045), 12px 0 30px -22px rgb(23 33 46 / 0.38);
+	--hyp-ui-weight: 430;
+	--hyp-ui-emphasis: 640;
+	--hyp-ui-selected: 540;
 }
 
 /* Semantic tokens resolved against the active Atelier palette (light base). */
@@ -346,7 +353,7 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-color-scheme]) {
 		/* Atelier palette — dark scheme. */
-		--hyp-canvas: #0d131b;
+		--hyp-canvas: #080d13;
 		--hyp-surface: #141c27;
 		--hyp-media: #080c12;
 		--hyp-skeleton: #1d2836;
@@ -397,6 +404,13 @@
 		--hyp-selection-bg: #21566b;
 		--hyp-selection-fg: #fffdf8;
 		--hyp-scrollbar: #46566b;
+		--hyp-sidebar: #1b2837;
+		--hyp-content: #0b1118;
+		--hyp-sidebar-border: #354a63;
+		--hyp-sidebar-shadow: inset -1px 0 0 rgb(244 241 233 / 0.055), 14px 0 34px -24px rgb(0 0 0 / 0.78);
+		--hyp-ui-weight: 430;
+		--hyp-ui-emphasis: 640;
+		--hyp-ui-selected: 540;
 	}
 
 	:root:not([data-color-scheme]) {
@@ -459,7 +473,7 @@
 
 :root[data-color-scheme="dark"] {
 	/* Atelier palette — dark scheme (explicit choice). */
-	--hyp-canvas: #0d131b;
+	--hyp-canvas: #080d13;
 	--hyp-surface: #141c27;
 	--hyp-media: #080c12;
 	--hyp-skeleton: #1d2836;
@@ -510,6 +524,13 @@
 	--hyp-selection-bg: #21566b;
 	--hyp-selection-fg: #fffdf8;
 	--hyp-scrollbar: #46566b;
+	--hyp-sidebar: #1b2837;
+	--hyp-content: #0b1118;
+	--hyp-sidebar-border: #354a63;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(244 241 233 / 0.055), 14px 0 34px -24px rgb(0 0 0 / 0.78);
+	--hyp-ui-weight: 430;
+	--hyp-ui-emphasis: 640;
+	--hyp-ui-selected: 540;
 }
 
 :root[data-color-scheme="dark"] {
@@ -580,4 +601,60 @@ html {
 	scrollbar-color: var(--hyp-scrollbar) transparent;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
+}
+
+/* Panel separation: the sidebars sit on their own surface, clear of the paper main pane. */
+#root [class*="coding_main"] {
+	background-color: var(--hyp-content);
+}
+
+#root aside,
+#root [class*="coding_sidebar"] {
+	background-color: var(--hyp-sidebar);
+	border-right: 1px solid var(--hyp-sidebar-border);
+	box-shadow: var(--hyp-sidebar-shadow);
+}
+
+/* Typography: Niphra Serif shows the titles; Niphra Sans keeps UI text calm and clear. */
+:root {
+	--semantic-typography-heading-app-1-font-family: var(--semantic-font-family-prose);
+	--semantic-typography-heading-app-1-font-weight: 600;
+	--semantic-typography-heading-app-1-letter-spacing: -0.012em;
+	--semantic-typography-heading-app-2-font-family: var(--semantic-font-family-prose);
+	--semantic-typography-heading-app-2-font-weight: 600;
+	--semantic-typography-heading-app-2-letter-spacing: -0.012em;
+	--semantic-typography-heading-app-3-font-family: var(--semantic-font-family-prose);
+	--semantic-typography-heading-app-3-font-weight: 600;
+	--semantic-typography-heading-app-3-letter-spacing: -0.008em;
+	--semantic-typography-heading-app-4-font-family: var(--semantic-font-family-prose);
+	--semantic-typography-heading-app-4-font-weight: 600;
+	--semantic-typography-heading-app-4-letter-spacing: -0.006em;
+	--semantic-typography-heading-app-5-font-family: var(--semantic-font-family-prose);
+	--semantic-typography-heading-app-5-font-weight: 600;
+	--semantic-typography-heading-app-6-font-family: var(--semantic-font-family-prose);
+	--semantic-typography-heading-app-6-font-weight: 600;
+	--semantic-typography-ui-primary-font-weight: var(--hyp-ui-weight);
+	--semantic-typography-ui-primary-letter-spacing: 0.003em;
+	--semantic-typography-ui-label-font-weight: 540;
+	--semantic-typography-ui-secondary-font-size: 0.90625rem;
+	--semantic-typography-ui-secondary-line-height: 1.45;
+	--semantic-typography-ui-tertiary-font-size: 0.8125rem;
+	--semantic-typography-prose-primary-font-size: 1.0625rem;
+	--semantic-typography-prose-primary-line-height: 1.6;
+	--semantic-typography-prose-primary-letter-spacing: 0.002em;
+	--semantic-typography-prose-secondary-font-size: 0.9375rem;
+	--semantic-typography-prose-secondary-line-height: 1.5;
+	--semantic-font-weight-emphasis: var(--hyp-ui-emphasis);
+	--semantic-font-weight-ui-emphasis: var(--hyp-ui-emphasis);
+	--semantic-font-weight-ui-selected: var(--hyp-ui-selected);
+}
+
+html {
+	font-kerning: normal;
+	font-variant-ligatures: common-ligatures contextual;
+}
+
+#root [class*="prose-module_root"] {
+	--semantic-typography-prose-primary-font-size: 1.0625rem;
+	--semantic-typography-prose-primary-line-height: 1.6;
 }

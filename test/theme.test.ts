@@ -27,7 +27,12 @@ it("keeps core text pairs above WCAG AA in both schemes", () => {
 		assert.ok(contrast(p.negative, p.canvas) >= 4.5, scheme + " negative should reach AA");
 		assert.ok(contrast(p.onAccent, p.accent) >= 4.5, scheme + " primary button text should reach AA");
 		assert.ok(contrast(p.onAccent, p.selected) >= 4.5, scheme + " selected fill text should reach AA");
+		assert.ok(contrast(p.text, p.content) >= 7, scheme + " main pane text should reach AAA");
+		assert.ok(contrast(p.text, p.sidebar) >= 7, scheme + " sidebar text should reach AAA");
+		assert.ok(contrast(p.textSecondary, p.sidebar) >= 4.5, scheme + " sidebar secondary text should reach AA");
+		assert.ok(contrast(p.link, p.sidebar) >= 4.5, scheme + " sidebar link should reach AA");
 		assert.ok(contrast(p.border, p.surface) >= 3, scheme + " control border should reach 3:1");
+		assert.ok(contrast(p.sidebar, p.content) >= 1.18, scheme + " side panel and main pane should separate");
 	}
 });
 
@@ -43,24 +48,54 @@ it("handles light, dark, system dark and explicit dark schemes", () => {
 	assert.match(css, /@media \(prefers-color-scheme: dark\)/);
 	assert.match(css, /:root:not\(\[data-color-scheme\]\)/);
 	assert.match(css, /:root\[data-color-scheme="dark"\]/);
-	const keys = ["canvas", "surface", "text", "accent", "selected", "border"] as const;
+	const keys = [
+		"canvas",
+		"content",
+		"sidebar",
+		"sidebarBorder",
+		"surface",
+		"text",
+		"accent",
+		"selected",
+		"border",
+	] as const;
 	for (const key of keys) {
+		const cssKey = key.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase());
 		for (const [scheme, palette] of Object.entries(PALETTE) as [keyof typeof PALETTE, SchemePalette][]) {
 			assert.ok(
-				css.toLowerCase().includes("--hyp-" + key + ": " + palette[key].toLowerCase() + ";"),
+				css.toLowerCase().includes("--hyp-" + cssKey + ": " + palette[key].toLowerCase() + ";"),
 				"missing " + scheme + " " + key,
 			);
 		}
 	}
 });
 
-it("only overrides token custom properties, with no layout or media filters", () => {
+it("keeps overrides to tokens, panel surfaces and typography, with no media filters", () => {
 	assert.doesNotMatch(css, /!important/);
 	assert.doesNotMatch(css, /\bfilter\s*:/);
 	assert.doesNotMatch(css, /\b(opacity|transform|position|display)\s*:/);
 	assert.match(css, /--semantic-color-background-canvas: var\(--hyp-canvas\);/);
 	assert.match(css, /--semantic-shadow-popup: var\(--hyp-shadow-popup\);/);
 	assert.match(css, /::selection/);
+});
+
+it("separates side panels from the main pane in both schemes", () => {
+	assert.match(css, /#root \[class\*="coding_main"\]/);
+	assert.match(css, /#root aside,\s*#root \[class\*="coding_sidebar"\]/);
+	assert.match(css, /background-color: var\(--hyp-content\);/);
+	assert.match(css, /border-right: 1px solid var\(--hyp-sidebar-border\);/);
+});
+
+it("uses Niphra Serif titles and tuned Niphra Sans UI text", () => {
+	for (let i = 1; i <= 6; i++) {
+		assert.match(
+			css,
+			new RegExp("--semantic-typography-heading-app-" + i + "-font-family: var\\(--semantic-font-family-prose\\)"),
+		);
+	}
+	assert.match(css, /--semantic-typography-ui-primary-font-weight: var\(--hyp-ui-weight\);/);
+	assert.match(css, /--semantic-typography-prose-primary-font-size: 1\.0625rem;/);
+	assert.match(css, /font-variant-ligatures: common-ligatures contextual;/);
 });
 
 it("re-tints the primitive scales for accent, status and code tokens", () => {
