@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] — 2026-12-26
+
+- **Atelier Studio:** a major polish pass over sidebar, tabs, chat markdown, code, tables, cards and composer.
+- Sidebar group eyebrows (uppercase, letter-spaced), active pill with hairline ring and soft shadow, hover/transition polish for nav rows and rail icon buttons.
+- Active tab gets an indigo→sky gradient underline; tabs gain soft rounded hit areas.
+- Markdown: balanced h1–h4 hierarchy, link underlines, bold 600, subtle blockquote blocks, lists markers; framed tables with uppercase header rows, 14px cell padding, row hover; code blocks framed in the mono stack at 13px; inline code chips at 12px.
+- Composer: 16px radius, soft card shadow, accent-blue focus bloom, gradient Send button; tinted user bubbles; elevated file cards with hover lift; colored caret; tabular figures.
+- New tokens: elevated/card surfaces, bubble, code, table, send gradient and border-hover; focus accent halo in both schemes.
+- 9 unit tests + page test pass.
+
 ## [0.2.2] — 2026-12-26
 
 - **Assistant reading type:** prose 15px → **14px**, line height 1.6 → **1.4** (19.6px); inline code **12px** (6px radius); prose secondary 13px; code blocks 13px.

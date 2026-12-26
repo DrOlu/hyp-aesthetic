@@ -285,6 +285,7 @@
 	--hyp-focus-ring: #18181b;
 	--hyp-focus-halo: rgb(24 24 27 / 0.18);
 	--hyp-focus-halo-negative: rgb(200 30 30 / 0.22);
+	--hyp-focus-accent-halo: rgb(29 78 216 / 0.16);
 	--hyp-shadow-popup: 0 16px 40px rgb(0 0 0 / 0.1), 0 4px 8px rgb(0 0 0 / 0.06);
 	--hyp-shadow-sticky: 0 1px 2px rgb(0 0 0 / 0.04);
 	--hyp-selection-bg: #dfe3ff;
@@ -296,9 +297,25 @@
 	--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.7) 0%, rgb(255 255 255 / 0) 22%);
 	--hyp-sidebar-active: #efeff2;
 	--hyp-sidebar-active-border: rgb(0 0 0 / 0.04);
-	--hyp-content-glow: radial-gradient(900px 420px at 92% -10%, rgb(99 102 241 / 0.05), transparent 70%);
+	--hyp-content-glow:
+		radial-gradient(900px 420px at 92% -10%, rgb(99 102 241 / 0.06), transparent 70%),
+		radial-gradient(700px 360px at 0% 110%, rgb(56 189 248 / 0.04), transparent 70%);
 	--hyp-card-shadow-hover: 0 4px 14px rgb(0 0 0 / 0.08);
 	--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+	--hyp-elevated: #ffffff;
+	--hyp-card-bg: #ffffff;
+	--hyp-bubble-bg: #f1f3f8;
+	--hyp-bubble-border: rgb(17 24 39 / 0.055);
+	--hyp-code-bg: #f6f7f9;
+	--hyp-code-border: #e4e6eb;
+	--hyp-table-head: #f5f6f8;
+	--hyp-table-hover: rgb(0 0 0 / 0.025);
+	--hyp-border-hover: #c7c7ce;
+	--hyp-send-start: #4f46e5;
+	--hyp-send-end: #0369a1;
+	--hyp-send-shadow: rgb(79 70 229 / 0.28);
+	--hyp-on-send: #ffffff;
+	--hyp-accent-gradient: linear-gradient(135deg, #4f46e5 0%, #0369a1 100%);
 
 	/* OpenShip type: Gellix interface/display, compact 14px controls, 14px reading text. */
 	--primitive-font-family-sans-serif: "Gellix", "SF Arabic", system-ui, -apple-system, sans-serif;
@@ -458,6 +475,7 @@
 		--hyp-focus-ring: #f4f4f5;
 		--hyp-focus-halo: rgb(244 244 245 / 0.28);
 		--hyp-focus-halo-negative: rgb(248 113 113 / 0.35);
+		--hyp-focus-accent-halo: rgb(112 179 255 / 0.25);
 		--hyp-shadow-popup: 0 20px 48px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.32);
 		--hyp-shadow-sticky: 0 1px 2px rgb(0 0 0 / 0.4);
 		--hyp-selection-bg: #3730a3;
@@ -474,6 +492,20 @@
 			radial-gradient(1000px 480px at 88% -12%, rgb(99 102 241 / 0.12), transparent 70%),
 			radial-gradient(800px 380px at 0% 110%, rgb(59 130 246 / 0.05), transparent 72%);
 		--hyp-card-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.45);
+		--hyp-elevated: #1b1b1f;
+		--hyp-card-bg: #17181c;
+		--hyp-bubble-bg: #232834;
+		--hyp-bubble-border: rgb(255 255 255 / 0.075);
+		--hyp-code-bg: #15161a;
+		--hyp-code-border: #2b2d36;
+		--hyp-table-head: #18191e;
+		--hyp-table-hover: rgb(255 255 255 / 0.035);
+		--hyp-border-hover: #5b5b66;
+		--hyp-send-start: #a5b4fc;
+		--hyp-send-end: #6cc7f7;
+		--hyp-send-shadow: rgb(125 211 252 / 0.25);
+		--hyp-on-send: #0b1020;
+		--hyp-accent-gradient: linear-gradient(135deg, #a5b4fc 0%, #6cc7f7 100%);
 	}
 
 	:root:not([data-color-scheme]) {
@@ -586,6 +618,7 @@
 	--hyp-focus-ring: #f4f4f5;
 	--hyp-focus-halo: rgb(244 244 245 / 0.28);
 	--hyp-focus-halo-negative: rgb(248 113 113 / 0.35);
+	--hyp-focus-accent-halo: rgb(112 179 255 / 0.25);
 	--hyp-shadow-popup: 0 20px 48px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.32);
 	--hyp-shadow-sticky: 0 1px 2px rgb(0 0 0 / 0.4);
 	--hyp-selection-bg: #3730a3;
@@ -602,6 +635,20 @@
 		radial-gradient(1000px 480px at 88% -12%, rgb(99 102 241 / 0.12), transparent 70%),
 		radial-gradient(800px 380px at 0% 110%, rgb(59 130 246 / 0.05), transparent 72%);
 	--hyp-card-shadow-hover: 0 4px 16px rgb(0 0 0 / 0.45);
+	--hyp-elevated: #1b1b1f;
+	--hyp-card-bg: #17181c;
+	--hyp-bubble-bg: #232834;
+	--hyp-bubble-border: rgb(255 255 255 / 0.075);
+	--hyp-code-bg: #15161a;
+	--hyp-code-border: #2b2d36;
+	--hyp-table-head: #18191e;
+	--hyp-table-hover: rgb(255 255 255 / 0.035);
+	--hyp-border-hover: #5b5b66;
+	--hyp-send-start: #a5b4fc;
+	--hyp-send-end: #6cc7f7;
+	--hyp-send-shadow: rgb(125 211 252 / 0.25);
+	--hyp-on-send: #0b1020;
+	--hyp-accent-gradient: linear-gradient(135deg, #a5b4fc 0%, #6cc7f7 100%);
 }
 
 :root[data-color-scheme="dark"] {
@@ -662,6 +709,17 @@
 }
 
 /* Panel separation: airy OpenShip-style side panels, defined by edge, sheen and soft depth. */
+#root h1,
+#root h2,
+#root h3 {
+	text-wrap: balance;
+}
+
+#root table,
+#root time {
+	font-variant-numeric: tabular-nums;
+}
+
 #root [class*="coding_main"] {
 	background-color: var(--hyp-content);
 	background-image: var(--hyp-content-glow);
@@ -675,15 +733,78 @@
 	box-shadow: var(--hyp-sidebar-shadow);
 }
 
+/* Sidebar: tiny OpenShip eyebrows, soft pills and quiet hover states. */
+#root aside [class*="rail_groupLabel"] {
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
 #root aside [class*="rail_line"] {
+	border-radius: var(--semantic-dimension-radius-small);
+	transition:
+		background-color 0.14s ease,
+		color 0.14s ease,
+		box-shadow 0.14s ease;
+}
+
+#root aside [class*="rail_line"]:hover {
+	background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+#root aside [class*="rail_line"]:has(a[aria-current="page"]) {
+	background-color: var(--hyp-sidebar-active);
+	box-shadow:
+		inset 0 0 0 1px var(--hyp-sidebar-active-border),
+		0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+#root aside [class*="rail_line"]:has(a[aria-current="page"]) [class*="rail_name"] {
+	color: var(--semantic-color-text-primary);
+	font-weight: 500;
+}
+
+#root aside [class*="rail_meta"] {
+	font-variant-numeric: tabular-nums;
+}
+
+#root aside [class*="icon-button-module_root"],
+#root aside [class*="sidebar-module_trigger"] {
+	border-radius: var(--semantic-dimension-radius-small);
 	transition:
 		background-color 0.14s ease,
 		color 0.14s ease;
 }
 
-#root aside [class*="rail_line"]:has(a[aria-current="page"]) {
-	background-color: var(--hyp-sidebar-active);
-	box-shadow: inset 0 0 0 1px var(--hyp-sidebar-active-border);
+#root aside [class*="icon-button-module_root"]:hover,
+#root aside [class*="sidebar-module_trigger"]:hover {
+	background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+/* Tabs: soft rounded hit areas with an OpenShip gradient underline. */
+#root [class*="tab_bar_tab"] {
+	border-radius: var(--semantic-dimension-radius-small);
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+#root [class*="tab_bar_tab"][data-active] {
+	background: var(--semantic-color-background-surface);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+#root [class*="tab_bar_tabButton"]:hover {
+	color: var(--semantic-color-text-primary);
+}
+
+#root [class*="tabs-module_indicator"] {
+	background: var(--hyp-accent-gradient);
+	border-radius: var(--semantic-dimension-radius-full);
+	height: 2px;
 }
 
 /* Reading surface: compact 14px assistant text at 1.4 line height; 12px inline code. */
@@ -692,10 +813,207 @@
 	--semantic-typography-prose-primary-line-height: 1.4;
 }
 
+#root [class*="prose-module_root"] :is(h1, h2, h3, h4) {
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+
+#root [class*="prose-module_root"] h1 {
+	font-size: 1.375rem;
+	line-height: 1.25;
+	margin-block: 1.25em 0.55em;
+}
+
+#root [class*="prose-module_root"] h2 {
+	font-size: 1.125rem;
+	line-height: 1.3;
+	margin-block: 1.2em 0.5em;
+}
+
+#root [class*="prose-module_root"] h3 {
+	font-size: 1rem;
+	line-height: 1.35;
+	margin-block: 1.1em 0.4em;
+}
+
+#root [class*="prose-module_root"] h4 {
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	margin-block: 1em 0.35em;
+}
+
+#root [class*="prose-module_root"] a {
+	color: var(--semantic-color-text-link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+}
+
+#root [class*="prose-module_root"] strong {
+	font-weight: 600;
+}
+
+#root [class*="prose-module_root"] li::marker {
+	color: var(--semantic-color-text-secondary);
+}
+
+#root [class*="prose-module_root"] blockquote {
+	background: color-mix(in oklab, var(--semantic-color-background-fill-secondary) 60%, transparent);
+	border-inline-start: 3px solid var(--semantic-color-border-primary);
+	border-radius: 0 var(--semantic-dimension-radius-small) var(--semantic-dimension-radius-small) 0;
+	color: var(--semantic-color-text-secondary);
+	margin-inline: 0;
+	padding: 0.55rem 0.9rem;
+}
+
+#root [class*="prose-module_root"] hr {
+	border-color: var(--semantic-color-border-secondary);
+}
+
 #root [class*="inline-code-module_root"] {
+	background: var(--hyp-code-bg);
+	border: 1px solid var(--hyp-code-border);
 	border-radius: calc(var(--semantic-dimension-radius-small) / 2);
+	box-decoration-break: clone;
+	color: var(--semantic-color-text-code);
 	font-size: 0.75rem;
 	line-height: 1.4;
+	padding: 1px 5px;
+}
+
+/* Code blocks and tables: framed, legible and quiet. */
+#root [class*="code-snippet-module_root"] {
+	background: var(--hyp-code-bg);
+	border: 1px solid var(--hyp-code-border);
+	border-radius: var(--semantic-dimension-radius-small);
+	box-shadow: var(--hyp-card-shadow);
+}
+
+#root [class*="code-snippet-module_content"] {
+	color: var(--semantic-color-text-code);
+	font-family: var(--semantic-font-family-code);
+	font-size: 0.8125rem;
+	line-height: 1.55;
+}
+
+#root [class*="code-snippet-module_header"] {
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.75rem;
+	letter-spacing: 0.02em;
+}
+
+#root [class*="code-snippet-module_actions"] button {
+	background: var(--semantic-color-background-surface);
+	border: 1px solid var(--hyp-code-border);
+	border-radius: 8px;
+}
+
+#root [class*="table-module_container"] {
+	background: var(--hyp-elevated);
+	border: 1px solid var(--hyp-code-border);
+	border-radius: var(--semantic-dimension-radius-small);
+	overflow: auto;
+	padding: 0;
+}
+
+#root [class*="table-module_table"] {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+#root [class*="table-module_cell"] {
+	border-bottom: 1px solid var(--semantic-color-border-secondary);
+	padding: 9px 14px;
+}
+
+#root [class*="table-module_headerCell"] {
+	background: var(--hyp-table-head);
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+#root [class*="table-module_row"]:last-child [class*="table-module_cell"] {
+	border-bottom: 0;
+}
+
+#root [class*="table-module_row"]:hover [class*="table-module_cell"] {
+	background: var(--hyp-table-hover);
+}
+
+/* Chat and cards: tinted user bubbles, elevated file cards. */
+#root [class*="message-module_bubble"] {
+	background: var(--hyp-bubble-bg);
+	border: 1px solid var(--hyp-bubble-border);
+	border-radius: var(--semantic-dimension-radius-large);
+	box-shadow: var(--hyp-card-shadow);
+}
+
+#root [class*="message-module_info"],
+#root [class*="message-module_status"] {
+	font-variant-numeric: tabular-nums;
+}
+
+#root [class*="file-card-module_root"] {
+	background: var(--hyp-card-bg);
+	border-radius: var(--semantic-dimension-radius-small);
+	box-shadow: var(--hyp-card-shadow);
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease,
+		background-color 0.15s ease;
+}
+
+#root [class*="file-card-module_root"]:hover {
+	border-color: var(--semantic-color-border-primary);
+	box-shadow: var(--hyp-card-shadow-hover);
+}
+
+/* Composer: larger rounded field, soft focus bloom and an accent send action. */
+#root [class*="composer-module_inputGroup"] {
+	background: var(--hyp-fill-quiet);
+	border: 1px solid var(--hyp-border-soft);
+	border-radius: var(--semantic-dimension-radius-large);
+	box-shadow: var(--hyp-card-shadow);
+	transition:
+		border-color 0.16s ease,
+		box-shadow 0.16s ease,
+		background-color 0.16s ease;
+}
+
+#root [class*="composer-module_inputGroup"]:hover {
+	border-color: var(--hyp-border-hover);
+}
+
+#root [class*="composer-module_inputGroup"]:focus-within {
+	background: var(--semantic-color-background-surface);
+	border-color: var(--semantic-color-text-link);
+	box-shadow:
+		0 0 0 var(--semantic-dimension-border-width-focus-halo) var(--hyp-focus-accent-halo),
+		0 6px 20px -12px rgb(0 0 0 / 0.18);
+}
+
+#root button[aria-label="Send"]:not(:disabled) {
+	background-image: var(--hyp-accent-gradient);
+	box-shadow: 0 2px 8px -1px var(--hyp-send-shadow);
+	color: var(--hyp-on-send);
+}
+
+#root button[aria-label="Send"]:not(:disabled):hover {
+	box-shadow: 0 4px 12px -1px var(--hyp-send-shadow);
+}
+
+#root [class*="composer-module_controls"] button {
+	border-radius: 10px;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+#root [class*="composer-module_controls"] button[aria-label="Attach files"]:hover,
+#root [class*="composer-module_controls"] [class*="dropdown-trigger-module_trigger"]:hover {
+	background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
 }
 
 /* Quiet polish for native controls, scrollbars and selection. */
@@ -712,6 +1030,12 @@ html {
 	text-rendering: optimizeLegibility;
 	font-kerning: normal;
 	font-variant-ligatures: common-ligatures contextual;
+}
+
+#root input,
+#root textarea,
+#root select {
+	caret-color: var(--semantic-color-text-link);
 }
 
 ::-webkit-scrollbar {
@@ -734,55 +1058,14 @@ html {
 	background-color: var(--semantic-color-border-primary);
 }
 
-/* Aesthetic polish: OpenShip-like quiet depth and interaction cues. */
-#root [class*="tab_bar_tab"][data-active] {
-	background: var(--semantic-color-background-surface);
-}
-
-#root [class*="file-card-module_root"] {
-	box-shadow: var(--hyp-card-shadow);
-	transition:
-		border-color 0.15s ease,
-		box-shadow 0.15s ease;
-}
-
-#root [class*="file-card-module_root"]:hover {
-	border-color: var(--semantic-color-border-primary);
-	box-shadow: var(--hyp-card-shadow-hover);
-}
-
-#root [class*="message-module_bubble"] {
-	border: 1px solid var(--semantic-color-border-edge);
-	border-radius: var(--semantic-dimension-radius-large);
-	box-shadow: var(--hyp-card-shadow);
-}
-
-#root [class*="composer-module_inputGroup"] {
-	transition:
-		border-color 0.15s ease,
-		box-shadow 0.15s ease;
-}
-
-#root [class*="composer-module_inputGroup"]:focus-within {
-	border-color: var(--semantic-color-border-primary);
-	box-shadow: 0 0 0 var(--semantic-dimension-border-width-focus-halo) var(--semantic-color-focus-halo);
-}
-
-#root h1,
-#root h2,
-#root h3 {
-	text-wrap: balance;
-}
-
-#root table,
-#root time {
-	font-variant-numeric: tabular-nums;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	#root [class*="composer-module_inputGroup"],
 	#root [class*="file-card-module_root"],
-	#root aside [class*="rail_line"] {
+	#root aside [class*="rail_line"],
+	#root aside [class*="icon-button-module_root"],
+	#root aside [class*="sidebar-module_trigger"],
+	#root [class*="tab_bar_tab"],
+	#root [class*="composer-module_controls"] button {
 		transition: none;
 	}
 }

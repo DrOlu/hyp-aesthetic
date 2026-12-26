@@ -19,6 +19,12 @@ Atelier retunes Pi Roam's design tokens and layers a small set of panel and typo
 - Controls and labels: 14px Gellix 500; supporting metadata: 13px; body 16px Gellix 400; assistant replies 14px at 1.4 line height; secondary prose 13px; inline code 12px; code blocks 13px.
 - Code keeps the OpenShip mono stack: JetBrains Mono → Fira Code → Niphra Mono → Menlo.
 
+### Studio polish (0.3.0)
+- **Sidebar eyes:** tiny uppercase letter-spaced group labels, soft neutral selected pills with hairline ring, quieter hover states and rounded icon buttons.
+- **Chat surface:** tinted user bubbles with hairline edge; framed markdown tables with uppercase header rows, roomy cells, row hover and soft borders; framed code blocks with the mono stack at 13px; 12px inline code chips; balanced heading hierarchy, styled blockquotes and link underlines.
+- **Composer:** larger 16px-radius field with soft depth, accent-blue focus bloom and an indigo-to-sky Send button when a message is ready.
+- **Tabs and details:** gradient underline on the active tab, soft tab hit areas, elevated file cards with hover lift, caret colored to match links, tabular figures throughout.
+
 ### Quiet polish
 - Side panels carry a subtle vertical sheen, a hairline edge and layered shadow; the selected row becomes a soft tonic pill.
 - The main pane has a barely-there indigo/blue glow in dark mode; active tabs blend into the surface with a clean underline.

@@ -75,7 +75,7 @@ it("handles light, dark, system dark and explicit dark schemes", () => {
 it("keeps overrides to tokens, panel surfaces and typography, with no media filters", () => {
 	assert.doesNotMatch(css, /!important/);
 	assert.doesNotMatch(css, /\bfilter\s*:/);
-	assert.doesNotMatch(css, /\b(opacity|transform|position|display)\s*:/);
+	assert.doesNotMatch(css, /(^|[;{\s])(opacity|transform|position|display)\s*:/m);
 	assert.match(css, /--semantic-color-background-canvas: var\(--hyp-canvas\);/);
 	assert.match(css, /--semantic-shadow-popup: var\(--hyp-shadow-popup\);/);
 	assert.match(css, /::selection/);
@@ -130,6 +130,21 @@ it("adds quiet OpenShip polish for surfaces, composer focus and bubbles", () => 
 	assert.match(css, /--hyp-card-shadow-hover:/);
 	assert.match(css, /font-size: 0\.75rem;/);
 	assert.match(css, /::-webkit-scrollbar-thumb/);
+});
+
+it("upgrades sidebar, tabs, markdown, code, tables and composer", () => {
+	assert.match(css, /#root aside \[class\*="rail_groupLabel"\]/);
+	assert.match(css, /text-transform: uppercase;/);
+	assert.match(css, /#root \[class\*="tabs-module_indicator"\]/);
+	assert.match(css, /#root \[class\*="prose-module_root"\] :is\(h1, h2, h3, h4\)/);
+	assert.match(css, /#root \[class\*="code-snippet-module_root"\]/);
+	assert.match(css, /#root \[class\*="table-module_headerCell"\]/);
+	assert.match(css, /#root button\[aria-label="Send"\]:not\(:disabled\)/);
+	assert.match(css, /--hyp-accent-gradient:/);
+	assert.match(css, /--hyp-bubble-bg:/);
+	assert.match(css, /--hyp-code-bg:/);
+	assert.match(css, /--hyp-table-head:/);
+	assert.match(css, /caret-color: var\(--semantic-color-text-link\);/);
 });
 
 it("re-tints the primitive scales for OpenShip accents, statuses and charts", () => {
