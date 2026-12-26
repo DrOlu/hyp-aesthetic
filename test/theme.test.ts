@@ -16,21 +16,22 @@ function contrast(a: string, b: string): number {
 }
 
 const css = readFileSync(new URL("../theme.css", import.meta.url), "utf8");
+const webSource = readFileSync(new URL("../web.tsx", import.meta.url), "utf8");
 
 it("keeps core text pairs above WCAG AA in both schemes", () => {
 	for (const [scheme, p] of Object.entries(PALETTE) as [keyof typeof PALETTE, SchemePalette][]) {
 		assert.ok(contrast(p.text, p.canvas) >= 7, scheme + " primary text should reach AAA");
+		assert.ok(contrast(p.text, p.content) >= 7, scheme + " main pane text should reach AAA");
+		assert.ok(contrast(p.text, p.sidebar) >= 7, scheme + " sidebar text should reach AAA");
 		assert.ok(contrast(p.textSecondary, p.canvas) >= 4.5, scheme + " secondary text should reach AA");
+		assert.ok(contrast(p.textSecondary, p.sidebar) >= 4.5, scheme + " sidebar secondary text should reach AA");
 		assert.ok(contrast(p.link, p.canvas) >= 4.5, scheme + " link should reach AA");
+		assert.ok(contrast(p.link, p.sidebar) >= 4.5, scheme + " sidebar link should reach AA");
 		assert.ok(contrast(p.positive, p.canvas) >= 4.5, scheme + " positive should reach AA");
 		assert.ok(contrast(p.warning, p.canvas) >= 4.5, scheme + " warning should reach AA");
 		assert.ok(contrast(p.negative, p.canvas) >= 4.5, scheme + " negative should reach AA");
 		assert.ok(contrast(p.onAccent, p.accent) >= 4.5, scheme + " primary button text should reach AA");
 		assert.ok(contrast(p.onAccent, p.selected) >= 4.5, scheme + " selected fill text should reach AA");
-		assert.ok(contrast(p.text, p.content) >= 7, scheme + " main pane text should reach AAA");
-		assert.ok(contrast(p.text, p.sidebar) >= 7, scheme + " sidebar text should reach AAA");
-		assert.ok(contrast(p.textSecondary, p.sidebar) >= 4.5, scheme + " sidebar secondary text should reach AA");
-		assert.ok(contrast(p.link, p.sidebar) >= 4.5, scheme + " sidebar link should reach AA");
 		assert.ok(contrast(p.border, p.surface) >= 3, scheme + " control border should reach 3:1");
 		assert.ok(contrast(p.sidebar, p.content) >= 1.18, scheme + " side panel and main pane should separate");
 	}
@@ -86,23 +87,42 @@ it("separates side panels from the main pane in both schemes", () => {
 	assert.match(css, /border-right: 1px solid var\(--hyp-sidebar-border\);/);
 });
 
-it("uses Niphra Serif titles and tuned Niphra Sans UI text", () => {
+it("uses OpenShip Gellix typography with rounded geometry", () => {
+	assert.match(webSource, /Gellix-Regular\.woff2\?url/);
+	assert.match(webSource, /Gellix-Medium\.woff2\?url/);
+	assert.match(webSource, /Gellix-SemiBold\.woff2\?url/);
+	assert.match(webSource, /Gellix-Bold\.woff2\?url/);
+	assert.match(webSource, /new FontFace\(/);
+	for (const weight of ["Regular", "Medium", "SemiBold", "Bold"]) {
+		const bytes = readFileSync(new URL("../fonts/Gellix-" + weight + ".woff2", import.meta.url));
+		assert.equal(bytes.subarray(0, 4).toString("ascii"), "wOF2");
+	}
+	assert.match(css, /--primitive-font-family-sans-serif: "Gellix", "SF Arabic", system-ui/);
+	assert.match(css, /--semantic-font-family-ui: var\(--primitive-font-family-sans-serif\);/);
 	for (let i = 1; i <= 6; i++) {
 		assert.match(
 			css,
-			new RegExp("--semantic-typography-heading-app-" + i + "-font-family: var\\(--semantic-font-family-prose\\)"),
+			new RegExp("--semantic-typography-heading-app-" + i + "-font-family: var\\(--semantic-font-family-ui\\)"),
 		);
+		assert.match(css, new RegExp("--semantic-typography-heading-app-" + i + "-font-weight: 600"));
 	}
-	assert.match(css, /--semantic-typography-ui-primary-font-weight: var\(--hyp-ui-weight\);/);
+	assert.match(css, /--semantic-typography-ui-label-font-size: 0\.875rem;/);
+	assert.match(css, /--semantic-typography-ui-secondary-font-size: 0\.875rem;/);
+	assert.match(css, /--semantic-typography-ui-tertiary-font-size: 0\.8125rem;/);
 	assert.match(css, /--semantic-typography-prose-primary-font-size: 1\.0625rem;/);
-	assert.match(css, /font-variant-ligatures: common-ligatures contextual;/);
+	assert.match(css, /--semantic-typography-prose-primary-line-height: 1\.6;/);
+	assert.match(css, /--primitive-dimension-radius-100: 0\.75rem;/);
+	assert.match(css, /--primitive-dimension-radius-200: 0\.75rem;/);
+	assert.match(css, /--primitive-dimension-radius-300: 1rem;/);
 });
 
-it("re-tints the primitive scales for accent, status and code tokens", () => {
+it("re-tints the primitive scales for OpenShip accents, statuses and charts", () => {
 	assert.match(css, /--primitive-color-cerulian-blue-600: oklch\(/);
 	assert.match(css, /--primitive-color-coral-red-600: oklch\(/);
 	assert.match(css, /--primitive-color-turquoise-green-600: oklch\(/);
 	assert.match(css, /--primitive-color-cream-yellow-600: oklch\(/);
 	assert.match(css, /--primitive-color-graphite-880: oklch\(/);
-	assert.match(css, /--primitive-color-data-viz-1000: oklch\(/);
+	assert.match(css, /--primitive-color-black: #09090b;/);
+	assert.match(css, /--primitive-color-white: #ffffff;/);
+	assert.match(css, /--primitive-color-data-viz-100: #3b82f6;/);
 });

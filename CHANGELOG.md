@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0] — 2026-12-26
+
+- **OpenShip-inspired redesign:** cool-neutral light/dark palette, white surfaces, black/white primary actions and switches, Tailwind-like status hues, indigo selection wash.
+- **Gellix font:** bundled Regular/Medium/SemiBold/Bold WOFF2 files loaded offline via FontFace; headings 600 with tight tracking, 14px controls, 13px metadata, 17px/1.6 prose.
+- **Rounded geometry:** 12px controls/cards, 16px large surfaces, softly layered popup shadows.
+- **Side panels:** cool gray/slate side panels distinct from the white/ink main pane.
+- Updated palette contract and tests: 7 unit tests + page test pass.
+
 ## [0.1.1] — 2026-12-26
 
 - **Side panels:** separate sidebar surfaces with dedicated borders and soft shadows — warm-stone sidebars against a paper main pane in light mode, elevated slate sidebars against deep ink in dark mode.

@@ -1,27 +1,27 @@
 # Atelier
 
-A calm, high-contrast editorial theme for Pi Roam.
+An OpenShip-inspired theme for Pi Roam — close to the clean, neutral look and feel of [OpenShip](https://github.com/oblien/openship), including its Gellix typeface.
 
-Atelier retunes Pi Roam's design tokens and layers a small set of panel and typography rules through its web facet. It keeps every host layout and Elanor component intact while giving the app clearer structure: a paper-like main pane, distinct side panels, warm light and deep ink dark schemes, and cleaner typography.
+Atelier retunes Pi Roam's design tokens and layers a small set of panel and typography rules through its web facet. Host layouts and Elanor components remain intact: white surfaces on cool-neutral panels, black/white primary actions, rounded controls, quiet dividers and Gellix everywhere.
 
 ## What it changes
 
-### Side panels and main pane
-- **Light:** warm sand app canvas (`#F1ECE2`), a paper main pane (`#FBFAF6`), and warm-stone sidebars (`#E8E1D4`) with a taupe edge (`#C8BCAA`) and a soft cast shadow.
-- **Dark:** ink canvas (`#080D13`), a deep ink-navy main pane (`#0B1118`), and elevated slate sidebars (`#1B2837`) with a blue-slate edge (`#354A63`) and a quiet shadow.
-- Sidebars are targeted through the app's sidebar and `<aside>` surfaces, so they stand apart from the middle pane on every screen that shows them. Narrow layouts that hide the sidebar keep the full-width paper main pane.
+### OpenShip look and feel
+- **Light:** `#f9f9f9` page, white main pane, `#ebebee` side panels with a `#dcdce0` edge and soft shadow, white dialogs/cards, `#f4f4f5` filled fields and a gentle black pill language for primary actions and switches.
+- **Dark:** `#050506` canvas, `#0c0c0d` main pane, `#1f1f23` side panels, `#141415` surfaces, white primary/selected controls with dark text, and near-black filled fields.
+- **Status colours:** Tailwind-like emerald, amber, red, blue and violet/indigo accents, with an indigo selection wash.
+- **Geometry:** 12px controls/cards and 16px large surfaces, matching OpenShip's rounded controls; OpenShip-style layered popup/dropdown shadows and a minimal sticky shadow.
+- **Side panels:** kept visually separate from the main pane on wide screens; narrow layouts that hide the sidebar keep the full-width main pane.
 
-### Typography
-- **Titles:** app headings use Niphra Serif at weight 600 with tighter tracking, matching Pi Roam's editorial voice.
-- **UI text:** Niphra Sans at weight 430 with slightly larger secondary and tertiary sizes, stronger labels and a touch of tracking for small text.
-- **Reading text:** prose at 17px with 1.6 line height for comfortable long answers, tables and reports.
-- **Finishing:** normal kerning, common/contextual ligatures and antialiased rendering; Niphra Mono remains for code.
+### Font: Gellix
+- **Gellix** (OpenShip's interface font, from `cdn.oblien.com/fonts`) is bundled offline in `fonts/` at weights 400, 500, 600 and 700 and loaded through `FontFace` with `?url` assets.
+- Headings: Gellix 600 with tight tracking.
+- Controls and labels: 14px Gellix 500; supporting metadata: 13px; body 16px Gellix 400; assistant replies 17px at 1.6 line height.
+- Code keeps the OpenShip mono stack: JetBrains Mono → Fira Code → Niphra Mono → Menlo.
 
-### Contrast and color
-- Core text reaches WCAG AAA in both schemes; sidebar text reaches AAA too (12.8:1 light, 14.1:1 dark).
-- Secondary text, links, status colors, buttons and selected fills meet WCAG AA on the main pane and sidebars.
-- Control borders meet 3:1; a tinted primitive palette covers accents, status colors, code tokens and data-visualization fills.
-- Soft layered popup/sticky shadows, scheme-aware text selection, accent-colored native controls and scrollbars. No motion is added and no colour filters are applied to images or media.
+### Contrast
+- Primary and sidebar text reach WCAG AAA in both schemes; secondary text and links meet AA on the canvas and side panels.
+- Status text, primary/selected button text and 3:1 control borders are checked by the unit tests.
 
 ## Install
 
@@ -35,7 +35,7 @@ From npm:
     pi-roam plugin install hyp-aesthetic
     pi-roam apply
 
-Turn it off on the Plugins page (or with pi-roam plugin off hyp.aesthetic) to return to the stock Pi Roam palette and typography.
+Turn it off on the Plugins page (or with `pi-roam plugin off hyp.aesthetic`) to return to the stock Pi Roam palette and typography.
 
 ## Verify
 
@@ -49,8 +49,11 @@ Turn it off on the Plugins page (or with pi-roam plugin off hyp.aesthetic) to re
 | --- | --- |
 | plugin.json | Plugin identity and description. |
 | plugin.ts | Plugin name hyp.aesthetic. |
-| web.tsx | Web facet; imports theme.css and contributes translations. |
-| theme.css | Atelier palette, semantic token mapping, panel surfaces and typography. |
+| web.tsx | Web facet; imports the theme, registers Gellix faces from bundled WOFF2 files, contributes translations. |
+| theme.css | Atelier palette, semantic token mapping, OpenShip radii, panel surfaces and typography. |
+| fonts/ | Bundled Gellix Regular, Medium, SemiBold and Bold WOFF2 files. |
 | messages.ts | Display name translation. |
 | contract.ts | Exported palette constants used by the contrast tests. |
-| test/ | WCAG contrast, panel/typography structure checks and a page-load smoke test. |
+| test/ | WCAG contrast, panel/typography/font checks and a page-load smoke test. |
+
+Font note: Gellix is the typeface OpenShip ships from `cdn.oblien.com/fonts`; review its licensing before redistributing this plugin publicly.

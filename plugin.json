@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "hyp.aesthetic",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"title": "Atelier",
-	"description": "A calm, high-contrast editorial theme for Pi Roam — warm paper in light mode, deep ink in dark mode, clearly separated side panels and Niphra Serif titles, applied through Pi Roam's semantic tokens."
+	"description": "An OpenShip-inspired neutral theme for Pi Roam — Gellix typography, white surfaces on cool-neutral panels, rounded controls, and black/white primary actions through Pi Roam's semantic tokens."
 }
