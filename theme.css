@@ -237,9 +237,9 @@
 	/* Atelier palette — light scheme (OpenShip light). */
 	--hyp-canvas: #f9f9f9;
 	--hyp-content: #ffffff;
-	--hyp-sidebar: #ebebee;
-	--hyp-sidebar-border: #dcdce0;
-	--hyp-sidebar-shadow: inset -1px 0 0 rgb(0 0 0 / 0.035), 10px 0 28px -24px rgb(0 0 0 / 0.18);
+	--hyp-sidebar: #f4f4f5;
+	--hyp-sidebar-border: #e4e4e7;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(0 0 0 / 0.03), 8px 0 24px -22px rgb(0 0 0 / 0.14);
 	--hyp-surface: #ffffff;
 	--hyp-media: #0a0a0a;
 	--hyp-skeleton: #ececee;
@@ -274,8 +274,8 @@
 	--hyp-on-media: #ffffff;
 	--hyp-ghost-hover: rgb(0 0 0 / 0.045);
 	--hyp-ghost-active: rgb(0 0 0 / 0.085);
-	--hyp-ghost-neutral-hover: rgb(0 0 0 / 0.04);
-	--hyp-ghost-neutral-active: rgb(0 0 0 / 0.08);
+	--hyp-ghost-neutral-hover: rgb(0 0 0 / 0.05);
+	--hyp-ghost-neutral-active: rgb(0 0 0 / 0.09);
 	--hyp-ghost-negative-hover: rgb(200 30 30 / 0.08);
 	--hyp-ghost-negative-active: rgb(200 30 30 / 0.14);
 	--hyp-ghost-positive-hover: rgb(5 150 105 / 0.08);
@@ -293,6 +293,7 @@
 	--hyp-ui-weight: 400;
 	--hyp-ui-emphasis: 600;
 	--hyp-ui-selected: 500;
+	--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 
 	/* OpenShip type: Gellix interface/display, compact 14px controls, 17px reading text. */
 	--primitive-font-family-sans-serif: "Gellix", "SF Arabic", system-ui, -apple-system, sans-serif;
@@ -328,12 +329,12 @@
 	--semantic-typography-ui-secondary-line-height: 1.428571;
 	--semantic-typography-ui-tertiary-font-size: 0.8125rem;
 	--semantic-typography-ui-tertiary-line-height: 1.538462;
-	--semantic-typography-prose-primary-font-size: 1.0625rem;
+	--semantic-typography-prose-primary-font-size: 0.9375rem;
 	--semantic-typography-prose-primary-line-height: 1.6;
 	--semantic-typography-prose-primary-letter-spacing: -0.001em;
-	--semantic-typography-prose-secondary-font-size: 0.9375rem;
+	--semantic-typography-prose-secondary-font-size: 0.875rem;
 	--semantic-typography-prose-secondary-line-height: 1.5;
-	--semantic-typography-code-primary-font-size: 0.9375rem;
+	--semantic-typography-code-primary-font-size: 0.875rem;
 	--semantic-typography-code-secondary-font-size: 0.875rem;
 	--semantic-font-weight-emphasis: var(--hyp-ui-emphasis);
 	--semantic-font-weight-ui-emphasis: var(--hyp-ui-emphasis);
@@ -404,9 +405,9 @@
 		/* Atelier palette — dark scheme (OpenShip dark/dim). */
 		--hyp-canvas: #050506;
 		--hyp-content: #0c0c0d;
-		--hyp-sidebar: #1f1f23;
-		--hyp-sidebar-border: #36363d;
-		--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.035), 12px 0 30px -24px rgb(0 0 0 / 0.8);
+		--hyp-sidebar: #2a2a30;
+		--hyp-sidebar-border: #41414a;
+		--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.05), 10px 0 28px -24px rgb(0 0 0 / 0.72);
 		--hyp-surface: #141415;
 		--hyp-media: #000000;
 		--hyp-skeleton: #1d1d20;
@@ -441,8 +442,8 @@
 		--hyp-on-media: #ffffff;
 		--hyp-ghost-hover: rgb(255 255 255 / 0.06);
 		--hyp-ghost-active: rgb(255 255 255 / 0.11);
-		--hyp-ghost-neutral-hover: rgb(255 255 255 / 0.06);
-		--hyp-ghost-neutral-active: rgb(255 255 255 / 0.11);
+		--hyp-ghost-neutral-hover: rgb(255 255 255 / 0.07);
+		--hyp-ghost-neutral-active: rgb(255 255 255 / 0.12);
 		--hyp-ghost-negative-hover: rgb(248 113 113 / 0.12);
 		--hyp-ghost-negative-active: rgb(248 113 113 / 0.2);
 		--hyp-ghost-positive-hover: rgb(52 211 153 / 0.1);
@@ -460,6 +461,7 @@
 		--hyp-ui-weight: 400;
 		--hyp-ui-emphasis: 600;
 		--hyp-ui-selected: 500;
+		--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 	}
 
 	:root:not([data-color-scheme]) {
@@ -524,9 +526,9 @@
 	/* Atelier palette — dark scheme (explicit choice). */
 	--hyp-canvas: #050506;
 	--hyp-content: #0c0c0d;
-	--hyp-sidebar: #1f1f23;
-	--hyp-sidebar-border: #36363d;
-	--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.035), 12px 0 30px -24px rgb(0 0 0 / 0.8);
+	--hyp-sidebar: #2a2a30;
+	--hyp-sidebar-border: #41414a;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.05), 10px 0 28px -24px rgb(0 0 0 / 0.72);
 	--hyp-surface: #141415;
 	--hyp-media: #000000;
 	--hyp-skeleton: #1d1d20;
@@ -561,8 +563,8 @@
 	--hyp-on-media: #ffffff;
 	--hyp-ghost-hover: rgb(255 255 255 / 0.06);
 	--hyp-ghost-active: rgb(255 255 255 / 0.11);
-	--hyp-ghost-neutral-hover: rgb(255 255 255 / 0.06);
-	--hyp-ghost-neutral-active: rgb(255 255 255 / 0.11);
+	--hyp-ghost-neutral-hover: rgb(255 255 255 / 0.07);
+	--hyp-ghost-neutral-active: rgb(255 255 255 / 0.12);
 	--hyp-ghost-negative-hover: rgb(248 113 113 / 0.12);
 	--hyp-ghost-negative-active: rgb(248 113 113 / 0.2);
 	--hyp-ghost-positive-hover: rgb(52 211 153 / 0.1);
@@ -580,6 +582,7 @@
 	--hyp-ui-weight: 400;
 	--hyp-ui-emphasis: 600;
 	--hyp-ui-selected: 500;
+	--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 }
 
 :root[data-color-scheme="dark"] {
@@ -653,7 +656,7 @@
 
 /* Reading surface keeps OpenShip's 17px assistant text. */
 #root [class*="prose-module_root"] {
-	--semantic-typography-prose-primary-font-size: 1.0625rem;
+	--semantic-typography-prose-primary-font-size: 0.9375rem;
 	--semantic-typography-prose-primary-line-height: 1.6;
 }
 
@@ -670,4 +673,47 @@ html {
 	text-rendering: optimizeLegibility;
 	font-kerning: normal;
 	font-variant-ligatures: common-ligatures contextual;
+}
+
+/* Aesthetic polish: OpenShip-like quiet depth and interaction cues. */
+#root [class*="tab_bar_tab"][data-active] {
+	background: var(--semantic-color-background-surface);
+}
+
+#root [class*="file-card-module_root"] {
+	box-shadow: var(--hyp-card-shadow);
+}
+
+#root [class*="message-module_bubble"] {
+	border: 1px solid var(--semantic-color-border-edge);
+	border-radius: var(--semantic-dimension-radius-large);
+	box-shadow: var(--hyp-card-shadow);
+}
+
+#root [class*="composer-module_inputGroup"] {
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+#root [class*="composer-module_inputGroup"]:focus-within {
+	border-color: var(--semantic-color-focus-ring);
+	box-shadow: 0 0 0 var(--semantic-dimension-border-width-focus-halo) var(--semantic-color-focus-halo);
+}
+
+#root h1,
+#root h2,
+#root h3 {
+	text-wrap: balance;
+}
+
+#root table,
+#root time {
+	font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#root [class*="composer-module_inputGroup"] {
+		transition: none;
+	}
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1] — 2026-12-26
+
+- **Lighter side panels:** light `#ebebee` → `#f4f4f5`, dark `#1f1f23` → `#2a2a30`, with softer borders/shadows and slightly stronger neutral hover/selected fills.
+- **Chat response type:** assistant prose reduced 17px → 15px (2pt); line height stays 1.6; prose secondary 14px, inline code 14px.
+- **Quiet polish:** 16px message bubbles with hairline edge/shadow, soft file-card lift, calmer composer focus halo, active tabs blending into the header, balanced heading wraps, tabular numbers in tables/times, reduced-motion handling.
+- 8 unit tests + page test pass.
+
 ## [0.2.0] — 2026-12-26
 
 - **OpenShip-inspired redesign:** cool-neutral light/dark palette, white surfaces, black/white primary actions and switches, Tailwind-like status hues, indigo selection wash.

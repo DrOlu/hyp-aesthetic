@@ -26,8 +26,8 @@ export const PALETTE: { light: SchemePalette; dark: SchemePalette } = {
 	light: {
 		canvas: "#F9F9F9",
 		content: "#FFFFFF",
-		sidebar: "#EBEBEE",
-		sidebarBorder: "#DCDCE0",
+		sidebar: "#F4F4F5",
+		sidebarBorder: "#E4E4E7",
 		surface: "#FFFFFF",
 		text: "#111113",
 		textSecondary: "#52525B",
@@ -44,8 +44,8 @@ export const PALETTE: { light: SchemePalette; dark: SchemePalette } = {
 	dark: {
 		canvas: "#050506",
 		content: "#0C0C0D",
-		sidebar: "#1F1F23",
-		sidebarBorder: "#36363D",
+		sidebar: "#2A2A30",
+		sidebarBorder: "#41414A",
 		surface: "#141415",
 		text: "#F4F4F5",
 		textSecondary: "#A1A1AA",

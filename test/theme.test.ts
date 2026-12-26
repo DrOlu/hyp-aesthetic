@@ -33,7 +33,8 @@ it("keeps core text pairs above WCAG AA in both schemes", () => {
 		assert.ok(contrast(p.onAccent, p.accent) >= 4.5, scheme + " primary button text should reach AA");
 		assert.ok(contrast(p.onAccent, p.selected) >= 4.5, scheme + " selected fill text should reach AA");
 		assert.ok(contrast(p.border, p.surface) >= 3, scheme + " control border should reach 3:1");
-		assert.ok(contrast(p.sidebar, p.content) >= 1.18, scheme + " side panel and main pane should separate");
+		assert.ok(contrast(p.sidebar, p.content) >= 1.07, scheme + " side panel and main pane should separate");
+		assert.notEqual(p.sidebarBorder.toLowerCase(), p.content.toLowerCase(), scheme + " sidebar edge should show");
 	}
 });
 
@@ -109,11 +110,20 @@ it("uses OpenShip Gellix typography with rounded geometry", () => {
 	assert.match(css, /--semantic-typography-ui-label-font-size: 0\.875rem;/);
 	assert.match(css, /--semantic-typography-ui-secondary-font-size: 0\.875rem;/);
 	assert.match(css, /--semantic-typography-ui-tertiary-font-size: 0\.8125rem;/);
-	assert.match(css, /--semantic-typography-prose-primary-font-size: 1\.0625rem;/);
+	assert.match(css, /--semantic-typography-prose-primary-font-size: 0\.9375rem;/);
+	assert.match(css, /--semantic-typography-code-primary-font-size: 0\.875rem;/);
 	assert.match(css, /--semantic-typography-prose-primary-line-height: 1\.6;/);
 	assert.match(css, /--primitive-dimension-radius-100: 0\.75rem;/);
 	assert.match(css, /--primitive-dimension-radius-200: 0\.75rem;/);
 	assert.match(css, /--primitive-dimension-radius-300: 1rem;/);
+});
+
+it("adds quiet OpenShip polish for surfaces, composer focus and bubbles", () => {
+	assert.match(css, /--hyp-card-shadow: 0 1px 2px rgb\(0 0 0 \/ 0\.04\);/);
+	assert.match(css, /#root \[class\*="message-module_bubble"\]/);
+	assert.match(css, /#root \[class\*="composer-module_inputGroup"\]:focus-within/);
+	assert.match(css, /#root \[class\*="tab_bar_tab"\]\[data-active\]/);
+	assert.match(css, /prefers-reduced-motion: reduce/);
 });
 
 it("re-tints the primitive scales for OpenShip accents, statuses and charts", () => {

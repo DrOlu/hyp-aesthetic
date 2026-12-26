@@ -1,6 +1,6 @@
 {
 	"name": "hyp-aesthetic",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "An OpenShip-inspired neutral theme for Pi Roam — Gellix typography, white surfaces on cool-neutral panels, rounded controls, and black/white primary actions through Pi Roam's semantic tokens.",
 	"keywords": [
 		"pi-roam",
