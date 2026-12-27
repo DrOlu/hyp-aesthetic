@@ -4,6 +4,15 @@ An OpenShip-inspired theme for Pi Roam — close to the clean, neutral look and 
 
 Atelier retunes Pi Roam's design tokens and layers a small set of panel and typography rules through its web facet. Host layouts and Elanor components remain intact: white surfaces on cool-neutral panels, black/white primary actions, rounded controls, quiet dividers and Gellix everywhere.
 
+## What it includes
+
+### Sidebar Projects (integrated from sonlndv/pi-roam-plugins)
+- **Private project tags**: create, rename and delete tags; filter the Projects list by one or more tags, by Untagged, or All projects.
+- **Pinning**: pin projects and chats to keep them at the top even while filtering or collapsing.
+- **Sorting**: manual drag order, recently updated, or alphabetical; project order and pins are saved per browser.
+- **Compact menus**: project and chat actions stay compact, with less-used actions under More and project tags under Edit tags.
+- **Open by default when Coding is present**: tags are stored privately per person on the Pi; turning Atelier off restores the standard Coding sidebar without deleting tags.
+
 ## What it changes
 
 ### OpenShip look and feel

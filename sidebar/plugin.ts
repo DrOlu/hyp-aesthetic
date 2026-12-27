@@ -1,0 +1,28 @@
+// Sidebar Projects schema (adapted from sonlndv/pi-roam-plugins sidebar, Apache-2.0), integrated under hyp.aesthetic.
+import { arr, bool, int, method, obj, PersonId, Server, str, WorkspaceId } from "@earendil-works/pi-roam/v1";
+import { aestheticPlugin } from "../plugin.ts";
+
+export const sidebarPlugin = aestheticPlugin;
+export const LIMIT = 256;
+const revision = int({ min: 0 });
+const id = str({ max: 40 });
+const label = str({ max: 64 });
+const ids = arr(id, { max: LIMIT });
+const catalog = { revision, tags: arr(obj({ id, label }), { max: LIMIT }) };
+const person = { hostAddress: () => Server(), admission: obj({ person: PersonId }) };
+export const assign = obj({ revision, selected: ids, create: arr(label, { max: LIMIT }) });
+export const edit = obj({ revision, id, label, remove: bool() });
+export const Catalog = sidebarPlugin.remote("catalog", {
+	version: 1,
+	...person,
+	params: {},
+	state: { current: obj(catalog) },
+	methods: { edit: method(edit, str()) },
+});
+export const ProjectTags = sidebarPlugin.remote("project-tags", {
+	version: 1,
+	...person,
+	params: { project: WorkspaceId },
+	state: { current: obj({ ...catalog, selected: ids }) },
+	methods: { save: method(assign, str()) },
+});

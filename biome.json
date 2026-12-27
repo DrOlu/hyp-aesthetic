@@ -1,1 +1,16 @@
-{ "root": true, "extends": ["@earendil-works/pi-roam/biome.plugin.json"] }
+{
+	"root": true,
+	"extends": ["@earendil-works/pi-roam/biome.plugin.json"],
+	"css": {
+		"parser": {
+			"cssModules": true
+		}
+	},
+	"linter": {
+		"rules": {
+			"style": {
+				"noDescendingSpecificity": "off"
+			}
+		}
+	}
+}

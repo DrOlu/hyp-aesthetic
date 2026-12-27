@@ -1,7 +1,8 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "hyp.aesthetic",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"title": "Atelier",
-	"description": "An OpenShip-inspired neutral theme for Pi Roam — Gellix typography, white surfaces on cool-neutral panels, rounded controls, and black/white primary actions through Pi Roam's semantic tokens."
+	"description": "Atelier — OpenShip-inspired theme plus Sidebar Projects features for Pi Roam: Gellix typography, cool-neutral panels, rounded controls, private project tags and filters, pinning, project sorting and compact project/chat menus.",
+	"requires": ["pi.coding"]
 }

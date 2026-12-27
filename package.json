@@ -1,7 +1,7 @@
 {
 	"name": "hyp-aesthetic",
-	"version": "0.3.0",
-	"description": "An OpenShip-inspired neutral theme for Pi Roam — Gellix typography, white surfaces on cool-neutral panels, rounded controls, and black/white primary actions through Pi Roam's semantic tokens.",
+	"version": "0.4.0",
+	"description": "Atelier — OpenShip-inspired theme plus Sidebar Projects features for Pi Roam: Gellix typography, cool-neutral panels, rounded controls, private project tags and filters, pinning, project sorting and compact project/chat menus.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",
@@ -19,14 +19,18 @@
 		"plugin.json",
 		"plugin.ts",
 		"contract.ts",
+		"server.ts",
 		"web.tsx",
 		"messages.ts",
 		"theme.css",
 		"css.d.ts",
+		"fonts",
+		"sidebar",
+		"THIRD_PARTY_NOTICES.md",
+		"LICENSES",
 		"README.md",
 		"CHANGELOG.md",
-		"LICENSE",
-		"fonts"
+		"LICENSE"
 	],
 	"engines": {
 		"node": ">=26.15.1"

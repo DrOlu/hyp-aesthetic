@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] — 2026-12-26
+
+- **Integrated Sidebar Projects features** from sonlndv/pi-roam-plugins (Apache-2.0): private project tags with filtering (including Untagged/All), project and chat pinning, manual drag ordering, recently-updated/alphabetical sorting, compact project and chat menus, and the Inbox rail action.
+- Added the server facet for per-person tag catalogs and project assignments; added sidebar CSS modules and notices (THIRD_PARTY_NOTICES.md, LICENSES/Apache-2.0.txt).
+- All sidebar IDs are namespaced under hyp.aesthetic; Atelier messages merged with sidebar strings.
+
 ## [0.3.0] — 2026-12-26
 
 - **Atelier Studio:** a major polish pass over sidebar, tabs, chat markdown, code, tables, cards and composer.
