@@ -1,9 +1,5 @@
-export const sortNames = {
-	manual: "Manual order",
-	recent: "Recently updated",
-	alpha: "Alphabetical",
-} as const;
-export type Sort = keyof typeof sortNames;
+export const sortModes = ["manual", "recent", "alpha"] as const;
+export type Sort = (typeof sortModes)[number];
 
 type ActivityRow = { workspace: string; activity?: { madeAt: number; touchedAt: number } };
 

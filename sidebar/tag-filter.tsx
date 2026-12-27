@@ -1,6 +1,6 @@
 import { Button } from "@earendil-works/elanor-react";
 import { PI_WORKSPACE, RolePlaces, type WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { plugin, useHeld, usePageSlot, useSheet } from "@earendil-works/pi-roam/v1/web";
+import { plugin, useHeld, useMessages, usePageSlot, useSheet } from "@earendil-works/pi-roam/v1/web";
 import type { ReactNode } from "react";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { PROJECT_KIND, SESSION_KIND } from "./kinds.ts";
@@ -16,6 +16,7 @@ export type Scope = {
 
 import { Editor } from "./editor.tsx";
 import { useLibrary } from "./library.ts";
+import { messages } from "./messages.ts";
 import { activityTimes, type Sort } from "./order.ts";
 import { Organize } from "./organize.tsx";
 import { choose, emptyMessage, type Filter, projectsFor, reconcile } from "./project-filter.ts";
@@ -89,6 +90,7 @@ function useTags(main: boolean, pins: ReadonlySet<string>) {
 	};
 }
 function TagFilter({ state }: { state: ReturnType<typeof useTags> }) {
+	const { t } = useMessages(messages);
 	const { library, active, filter, select, sort, scope, eligible } = state;
 	const { data } = library;
 	const btn = useRef<HTMLButtonElement>(null);
@@ -120,23 +122,23 @@ function TagFilter({ state }: { state: ReturnType<typeof useTags> }) {
 			</div>
 			{state.failed ? (
 				<div className={styles.note} role="alert">
-					Couldn’t load projects.{" "}
+					{t("loadProjectsError")}{" "}
 					{active && (
 						<Button hierarchy="tertiary" onClick={clear}>
-							Clear
+							{t("clear")}
 						</Button>
 					)}
 				</div>
 			) : scope.pending ? (
 				<div className={styles.note} aria-live="polite">
-					Loading matches…
+					{t("loadingMatches")}
 				</div>
 			) : (
 				empty && (
 					<div className={styles.note} aria-live="polite">
-						{empty}
+						{t(empty === "allTagged" ? "allTagged" : "noMatchingProjects")}
 						<Button data-show-all="" hierarchy="tertiary" onClick={clear}>
-							Show all projects
+							{t("showAllProjects")}
 						</Button>
 					</div>
 				)

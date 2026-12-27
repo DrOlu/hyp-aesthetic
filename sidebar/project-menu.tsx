@@ -22,6 +22,7 @@ import {
 	SheetFrame,
 	UnarchiveIcon,
 	useAction,
+	useMessages,
 	useMessageText,
 	usePopup,
 	VisibilityIcon,
@@ -32,6 +33,7 @@ import { CodingApp, type RailModel, type RailRow, type RowMenu } from "./coding-
 import { ProjectEditor } from "./editor.tsx";
 import { SESSION_KIND } from "./kinds.ts";
 import { type Item, useProject } from "./library.ts";
+import { messages } from "./messages.ts";
 import { SellIcon } from "./sell.tsx";
 import styles from "./tags.module.css";
 
@@ -52,17 +54,20 @@ const icons = {
 const primary = ["pi.coding.new", "hyp.aesthetic.project-pin", "hyp.aesthetic.project-pinned", "pi.coding.rename"];
 const start = new Map([[SESSION_KIND, (place: WorkspaceId) => navigate(homePath(["~new", place], CodingApp))]]);
 function Edit({ item, back, close }: { item: Item; back: () => void; close: () => void }) {
+	const { t } = useMessages(messages);
 	const { data, kind, save, busy } = useProject(item.id);
-	if (!data)
-		return <output className={styles.info}>{kind === "loading" ? "Loading tags…" : "Project unavailable."}</output>;
+	if (!data) {
+		return <output className={styles.info}>{kind === "loading" ? t("loadingTags") : t("projectUnavailable")}</output>;
+	}
 	return <ProjectEditor library={data} item={item} busy={busy} save={save} back={back} close={close} />;
 }
 
 function Rename({ dialog, close }: { dialog: Extract<Dialog, { kind: "rename" }>; close: () => void }) {
+	const { t } = useMessages(messages);
 	const [name, setName] = useState(dialog.name);
 	const action = useAction();
 	return (
-		<SheetFrame title="Rename project" onClose={close}>
+		<SheetFrame title={t("renameProject")} onClose={close}>
 			<form
 				onSubmit={async (e) => {
 					e.preventDefault();
@@ -74,10 +79,10 @@ function Rename({ dialog, close }: { dialog: Extract<Dialog, { kind: "rename" }>
 						close();
 				}}
 			>
-				<Input autoFocus aria-label="Project name" value={name} onValueChange={setName} />
+				<Input autoFocus aria-label={t("projectName")} value={name} onValueChange={setName} />
 				<ErrorLine text={action.error} />
 				<Button type="submit" pending={action.pending} disabled={!name.trim()}>
-					Rename
+					{t("rename")}
 				</Button>
 			</form>
 		</SheetFrame>
@@ -86,6 +91,7 @@ function Rename({ dialog, close }: { dialog: Extract<Dialog, { kind: "rename" }>
 
 // Only use the current menu's dialog: demotion or disappearance withdraws it.
 function Destination({ dialog: d, close }: { dialog: Dialog; close: () => void }) {
+	const { t } = useMessages(messages);
 	switch (d.kind) {
 		case "rename":
 			return <Rename dialog={d} close={close} />;
@@ -106,12 +112,12 @@ function Destination({ dialog: d, close }: { dialog: Dialog; close: () => void }
 		case "remove":
 			return (
 				<ConfirmSheet
-					act="Delete"
+					act={t("delete")}
 					data={{ "data-coding-confirm": "" }}
 					onClose={close}
 					onConfirm={d.remove}
-					title={`Delete “${d.name}”?`}
-					text="This deletes the project and everything in it for everyone, including places, sessions and things you can’t see. This can’t be undone."
+					title={t("deleteProjectTitle", d.name)}
+					text={t("deleteProjectText")}
 				/>
 			);
 		case "move-thing":
@@ -144,6 +150,7 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 	const others = items.filter((i) => !primary.includes(i.id));
 	const end = ready ? menu.end : [];
 	const current = [...items, ...end].find((i) => i.id === dialog);
+	const { t } = useMessages(messages);
 	const action = useAction();
 	const text = useMessageText();
 	const body = useRef<HTMLDivElement>(null);
@@ -205,7 +212,11 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 	function render(item: Entry) {
 		const Icon = typeof item.icon === "string" ? icons[item.icon as keyof typeof icons] : item.icon;
 		const label =
-			item.id === "pi.coding.new" ? "New in project…" : item.id === "pi.coding.move" ? "Move to…" : text(item.title);
+			item.id === "pi.coding.new"
+				? t("newInProject")
+				: item.id === "pi.coding.move"
+					? t("moveTo")
+					: text(item.title);
 		const content = (
 			<>
 				{Icon && <Icon />}
@@ -249,7 +260,7 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 							className={original.className}
 							data-sidebar-project=""
 							data-coding-more=""
-							aria-label={original.ariaLabel ?? `Actions for ${row.name}`}
+							aria-label={original.ariaLabel ?? t("actionsFor", row.name)}
 							hierarchy="tertiary"
 						>
 							<MoreHorizIcon />
@@ -259,7 +270,7 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 				<Popover.Portal>
 					<Popover.Positioner align="end" sideOffset={4}>
 						<Popover.Popup
-							aria-label={`Actions for ${row.name}`}
+							aria-label={t("actionsFor", row.name)}
 							className={styles.quick}
 							data-project-popup=""
 							data-coding-menu=""
@@ -282,8 +293,8 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 										{menu?.kind === "failed"
 											? menu.error
 											: menu?.kind === "unavailable"
-												? "Project unavailable."
-												: "Loading…"}
+												? t("projectUnavailableShort")
+												: t("loadingEllipsis")}
 									</output>
 								) : panel === "edit" ? (
 									<Edit
@@ -300,7 +311,7 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 												onClick={() => visit("main")}
 											>
 												<ArrowBackIcon />
-												Back
+												{t("back")}
 											</button>
 										</div>
 										{!!others.length && <div data-project-group="">{others.map(render)}</div>}
@@ -319,7 +330,7 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 												onClick={() => visit("edit")}
 											>
 												<SellIcon />
-												Edit tags…
+												{t("editTags")}
 											</button>
 											{items.filter((i) => i.id === "pi.coding.rename").map(render)}
 										</div>
@@ -331,7 +342,7 @@ export function ProjectMenu({ row, model, original }: { row: RailRow; model: Rai
 													onClick={() => visit("more")}
 												>
 													<ChevronRightIcon />
-													More
+													{t("more")}
 												</button>
 											</div>
 										)}

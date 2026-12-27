@@ -1,19 +1,16 @@
 import type { WorkspaceId } from "@earendil-works/pi-roam/v1";
-import { useAction, useHeld, useHeldEach } from "@earendil-works/pi-roam/v1/web";
+import { useAction, useHeld, useHeldEach, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { useMemo } from "react";
+import { messages } from "./messages.ts";
 import { Catalog, ProjectTags } from "./plugin.ts";
 export type Item = { id: WorkspaceId; name: string };
 export type Label = { id: string; label: string };
 export type Library = { revision: number; views: (Label & { projects: WorkspaceId[] })[] };
 const READ = ["current"] as const;
-const changed = "Wait for the latest tags and review before saving.";
-const uncertain = "Save not confirmed. Check the latest tags before trying again.";
-function message(result: { kind: string; value?: string }) {
-	return result.kind === "done" ? (result.value ?? "") : uncertain;
-}
 // No per-person read returns project IDs. Join live project memberships with the
 // catalog only at a common revision. Refusals and partial results are not empty.
 export function useLibrary(projects: readonly WorkspaceId[]) {
+	const { t } = useMessages(messages);
 	const catalog = useHeld(Catalog, {}, READ);
 	const refs = useHeldEach(
 		ProjectTags,
@@ -44,8 +41,10 @@ export function useLibrary(projects: readonly WorkspaceId[]) {
 		return { revision: record.revision, views };
 	}, [record, refs, projects]);
 	const failed = [catalog, ...refs].some((h) => h.kind === "failed" || h.kind === "unavailable");
+	const message = (result: { kind: string; value?: string }) =>
+		result.kind === "done" ? (result.value ?? "") : t("tagsUncertain");
 	async function save(next: Library) {
-		if (!record || catalog.kind !== "ready" || record.revision !== next.revision) return changed;
+		if (!record || catalog.kind !== "ready" || record.revision !== next.revision) return t("tagsChangedSave");
 		const before = record.tags,
 			after = next.views;
 		const removed = before.find((t) => !after.some((a) => a.id === t.id));
@@ -61,15 +60,18 @@ export function useLibrary(projects: readonly WorkspaceId[]) {
 }
 
 export function useProject(project: WorkspaceId) {
+	const { t } = useMessages(messages);
 	const held = useHeld(ProjectTags, { project }, READ);
 	const action = useAction();
 	const now = held.kind === "ready" ? held.held.data.current : undefined;
 	const data = now && {
 		revision: now.revision,
-		views: now.tags.map((t) => ({ ...t, projects: now.selected.includes(t.id) ? [project] : [] })),
+		views: now.tags.map((tag) => ({ ...tag, projects: now.selected.includes(tag.id) ? [project] : [] })),
 	};
+	const message = (result: { kind: string; value?: string }) =>
+		result.kind === "done" ? (result.value ?? "") : t("tagsUncertain");
 	async function save(next: Library) {
-		if (!now || held.kind !== "ready" || now.revision !== next.revision) return changed;
+		if (!now || held.kind !== "ready" || now.revision !== next.revision) return t("tagsChangedSave");
 		const wanted = next.views.filter((t) => t.projects.includes(project));
 		const known = new Set(now.tags.map((t) => t.id));
 		const selected = wanted.filter((t) => known.has(t.id)).map((t) => t.id);

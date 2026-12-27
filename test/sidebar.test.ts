@@ -79,3 +79,13 @@ it("reserves tag names and normalizes input", () => {
 	assert.equal(reserved("untagged"), true);
 	assert.equal(reserved("Work"), false);
 });
+
+it("returns empty-state reasons for the UI instead of English prose", () => {
+	const all = projectsFor(projects, tags, "untagged");
+	assert.equal(emptyMessage("untagged", all, "ready"), null);
+	const covered = projectsFor(projects, [{ id: "all", projects }], "untagged");
+	assert.equal(emptyMessage("untagged", covered, "ready"), "allTagged");
+	const emptyTag = projectsFor(projects, [{ id: "empty", projects: [] }], ["empty"]);
+	assert.equal(emptyMessage(["empty"], emptyTag, "ready"), "noMatch");
+	assert.equal(emptyMessage("untagged", covered, "pending"), null);
+});

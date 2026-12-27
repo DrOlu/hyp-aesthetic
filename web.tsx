@@ -57,7 +57,7 @@ function InboxAction() {
 	const count = inbox.count ?? 0;
 	return (
 		<Button
-			data-son-inbox-action=""
+			data-hyp-aesthetic-inbox-action=""
 			hierarchy="tertiary"
 			iconStart={<InboxIcon />}
 			aria-pressed={!!inbox.close}
@@ -128,7 +128,7 @@ export default defineFacet((_host, self) => {
 				if (!project.rail.pins.set((before) => setProjectPinned(before, project.id, pin))) {
 					throw new Error("The pin changed here but could not be saved on this device.");
 				}
-				if (row.kind === "workspace") project.rail.announce({ state: pin ? "Pinned" : "Unpinned", name: row.name });
+				if (row.kind === "workspace") project.rail.announce({ pinned: pin, name: row.name });
 			},
 		})),
 	]);

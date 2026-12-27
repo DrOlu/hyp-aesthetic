@@ -4,8 +4,8 @@ import styles from "./project-rail.module.css";
 const RAIL = "[data-coding-rail]";
 const ROW = '[data-coding-item-of="place"]';
 const SESSION = '[data-coding-item-of="session"]';
-const COLLAPSED = "data-son-recent-collapsed";
-const GRIP_OWNER = "data-son-project-grip-owner";
+const COLLAPSED = "data-hyp-aesthetic-recent-collapsed";
+const GRIP_OWNER = "data-hyp-aesthetic-grip-owner";
 
 type ProjectList = Element & { moveBefore?: (node: Node, before: Node | null) => void };
 
@@ -59,8 +59,8 @@ function fillProjectSlots(
 	return items.map((item) => (isProject(item) ? (ordered.next().value ?? item) : item));
 }
 
-const TYPE = "application/x-son-sidebar-project";
-const TARGET = "data-son-project-drop";
+const TYPE = "application/x-hyp-aesthetic-project";
+const TARGET = "data-hyp-aesthetic-project-drop";
 
 /** Reconcile projects and (at Pi's root only) chat groups in the stock list. DOM order is also keyboard order.
  * Keep the whole native item, including its open descendants, under its original parent. */

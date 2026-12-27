@@ -21,7 +21,7 @@ export function mountPointerReorder<T extends ReorderRow>(
 	let marker: HTMLElement | undefined;
 	let suppressClick = false;
 	const clear = () => {
-		marker?.removeAttribute("data-son-pointer-drop");
+		marker?.removeAttribute("data-hyp-aesthetic-pointer-drop");
 		marker = undefined;
 	};
 	const finish = () => {
@@ -29,7 +29,7 @@ export function mountPointerReorder<T extends ReorderRow>(
 		drag = undefined;
 		clear();
 		if (!held) return;
-		held.grip.removeAttribute("data-son-grabbed");
+		held.grip.removeAttribute("data-hyp-aesthetic-grabbed");
 		if (held.grip.hasPointerCapture(held.id)) held.grip.releasePointerCapture(held.id);
 	};
 	const down = (event: PointerEvent) => {
@@ -54,14 +54,14 @@ export function mountPointerReorder<T extends ReorderRow>(
 		if (!drag.active) {
 			if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
 			drag.active = true;
-			drag.grip.setAttribute("data-son-grabbed", "");
+			drag.grip.setAttribute("data-hyp-aesthetic-grabbed", "");
 		}
 		const next = target(event);
 		if (marker !== next?.row.line) {
 			clear();
 			marker = next?.row.line;
 		}
-		marker?.setAttribute("data-son-pointer-drop", next?.after ? "after" : "before");
+		marker?.setAttribute("data-hyp-aesthetic-pointer-drop", next?.after ? "after" : "before");
 	};
 	const up = (event: PointerEvent) => {
 		if (!drag || event.pointerId !== drag.id) return;

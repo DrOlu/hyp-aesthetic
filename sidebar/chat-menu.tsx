@@ -2,7 +2,7 @@
 // contributes only navigation. Hide secondary rows in place, never mirror clicks,
 // clone commands, or synthesize capabilities. Guard the Pi 1.11 markup contract.
 
-import { ArrowBackIcon, ChevronRightIcon } from "@earendil-works/pi-roam/v1/web";
+import { ArrowBackIcon, ChevronRightIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { useLayoutEffect, useRef } from "react";
 import type { RailAction } from "./coding-api.ts";
 import { SESSION_KIND } from "./kinds.ts";
@@ -18,6 +18,7 @@ function Back() {
 	return <ArrowBackIcon />;
 }
 function More() {
+	const { t } = useMessages(messages);
 	const anchor = useRef<HTMLSpanElement>(null);
 	useLayoutEffect(() => {
 		const menu = anchor.current?.closest<HTMLElement>(overlay);
@@ -27,8 +28,12 @@ function More() {
 		if (!forward || !previous) return;
 		let nested = false;
 		let label: Text | undefined;
+		const original = new WeakMap<Text, string>();
 		function restoreLabel() {
-			if (label?.data === "Move to…") label.data = "Move…";
+			if (label) {
+				const old = original.get(label);
+				if (old !== undefined) label.data = old;
+			}
 			label = undefined;
 		}
 		const rows = () => Array.from(menu.querySelectorAll<HTMLElement>(action));
@@ -37,10 +42,11 @@ function More() {
 			// Keep the native control, icon, accessible text and action together.
 			const move = list.find((x) => x.dataset.codingAction === "pi.coding.move");
 			const leaf = move?.querySelector(":scope > span:nth-child(2)")?.firstChild;
-			if (leaf instanceof Text && leaf.data === "Move…") {
-				restoreLabel();
+			restoreLabel();
+			if (leaf instanceof Text && leaf.data.endsWith("…") && leaf.data !== t("moveTo")) {
+				original.set(leaf, leaf.data);
 				label = leaf;
-				label.data = "Move to…";
+				label.data = t("moveTo");
 			}
 			const available = list.some((x) => x.dataset.codingAction !== back && !main.has(x.dataset.codingAction ?? ""));
 			if (!available) nested = false;
@@ -102,7 +108,7 @@ function More() {
 			menu.removeAttribute("data-sidebar-chat-menu");
 			for (const row of rows()) row.removeAttribute("data-sidebar-folded");
 		};
-	}, []);
+	}, [t]);
 	return (
 		<span ref={anchor} style={{ display: "contents" }}>
 			<ChevronRightIcon />

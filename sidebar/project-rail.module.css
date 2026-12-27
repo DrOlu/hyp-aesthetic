@@ -174,7 +174,7 @@ ul:has(> .projectsHeader [data-projects-toggle]) {
 :global(
 		[data-coding-rail]:has([data-projects-toggle])
 		[data-coding-browse]
-		> section:has([data-son-recent-collapsed])
+		> section:has([data-hyp-aesthetic-recent-collapsed])
 		~ section:has([data-coding-archive-fold])
 	),
 :global([data-coding-rail]:has([data-projects-toggle]) [data-coding-browse] > section:has([data-projects-toggle])) {
@@ -244,7 +244,7 @@ ul:has(> .projectsHeader [data-projects-toggle]) {
 		min-block-size: var(--rail-touch-height, 44px);
 	}
 }
-:global(ul[data-son-recent-collapsed] > [data-coding-item-of="session"]) {
+:global(ul[data-hyp-aesthetic-recent-collapsed] > [data-coding-item-of="session"]) {
 	display: none;
 }
 
@@ -264,19 +264,19 @@ ul:has(> .projectsHeader [data-projects-toggle]) {
 	}
 }
 
-:global([data-son-project-grip-owner] > :first-child > button[data-coding-fold]) {
+:global([data-hyp-aesthetic-grip-owner] > :first-child > button[data-coding-fold]) {
 	touch-action: none;
 	cursor: grab;
 	user-select: none;
 }
-:global(button[data-son-grabbed]) {
+:global(button[data-hyp-aesthetic-grabbed]) {
 	cursor: grabbing;
 }
 
-:global([data-son-project-drop="before"])::before,
-:global([data-son-project-drop="after"])::after,
-:global([data-son-pointer-drop="before"])::before,
-:global([data-son-pointer-drop="after"])::after {
+:global([data-hyp-aesthetic-project-drop="before"])::before,
+:global([data-hyp-aesthetic-project-drop="after"])::after,
+:global([data-hyp-aesthetic-pointer-drop="before"])::before,
+:global([data-hyp-aesthetic-pointer-drop="after"])::after {
 	content: "";
 	position: absolute;
 	z-index: 3;
@@ -286,18 +286,18 @@ ul:has(> .projectsHeader [data-projects-toggle]) {
 	border-radius: 1px;
 	background: var(--semantic-color-icon-secondary);
 }
-:global([data-son-project-drop="before"])::before,
-:global([data-son-pointer-drop="before"])::before {
+:global([data-hyp-aesthetic-project-drop="before"])::before,
+:global([data-hyp-aesthetic-pointer-drop="before"])::before {
 	inset-block-start: 0;
 }
-:global([data-son-project-drop="after"])::after,
-:global([data-son-pointer-drop="after"])::after {
+:global([data-hyp-aesthetic-project-drop="after"])::after,
+:global([data-hyp-aesthetic-pointer-drop="after"])::after {
 	inset-block-end: 0;
 }
 
 /* Keep the compact Inbox shortcut, but don't duplicate the expanded rail action. */
 :global(
-		:is([data-coding-sidebar]:not([data-collapsed]), [data-coding-drawer-kept]):has([data-son-inbox-action])
+		:is([data-coding-sidebar]:not([data-collapsed]), [data-coding-drawer-kept]):has([data-hyp-aesthetic-inbox-action])
 		[data-coding-rail-foot]
 		[data-coding-inbox-entry]
 	) {

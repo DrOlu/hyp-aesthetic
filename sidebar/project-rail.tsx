@@ -25,7 +25,7 @@ import { PROJECT_KIND, type RailModel } from "./coding-api.ts";
 import { ProjectMask } from "./mask.ts";
 import { messages } from "./messages.ts";
 import { mountProjectOrder } from "./native-project-order.ts";
-import { canMove, projectView, type Sort, sortNames } from "./order.ts";
+import { canMove, projectView, sortModes } from "./order.ts";
 import { moveProject, orderedProjects, parseProjectOrder, pinnedFirst, setProjectPinned } from "./project-order.ts";
 import { ProjectPlacement } from "./project-placement.tsx";
 import styles from "./project-rail.module.css";
@@ -51,7 +51,7 @@ export type RailRegistration = {
 	readonly rail: HTMLElement;
 	readonly pins: SlotHandle<readonly string[]>;
 	readonly main: boolean;
-	readonly announce: (message: { state: string; name: string }) => void;
+	readonly announce: (message: { pinned: boolean; name: string }) => void;
 	readonly showOrder: () => void;
 };
 
@@ -77,7 +77,7 @@ function PersonalProjectRail({ root, model, register }: Props) {
 	const [projectPins] = usePageSlot(ProjectPins, root);
 	const [recentOpen] = usePageSlot(RecentOpen, root);
 	const [mount, setMount] = useState<ReturnType<typeof mountProjectOrder>>();
-	const [notice, setNotice] = useState<{ state: string; name: string }>();
+	const [notice, setNotice] = useState<{ pinned: boolean; name: string }>();
 	useLayoutEffect(() => {
 		if (notice) {
 			const timer = setTimeout(() => setNotice(undefined), 2400);
@@ -144,7 +144,7 @@ function PersonalProjectRail({ root, model, register }: Props) {
 		const key = (event: KeyboardEvent) => {
 			if (event.key === "ContextMenu" || (event.key === "F10" && event.shiftKey)) show(event);
 		};
-		button.title = "Project order: right-click or press Shift+F10";
+		button.title = t("sortOrderHint");
 		button.setAttribute("aria-keyshortcuts", "Shift+F10");
 		button.addEventListener("contextmenu", show);
 		button.addEventListener("keydown", key);
@@ -154,7 +154,7 @@ function PersonalProjectRail({ root, model, register }: Props) {
 			button.removeEventListener("contextmenu", show);
 			button.removeEventListener("keydown", key);
 		};
-	}, [main, mount, canArrange, isOpen, closeSheet, openSheet]);
+	}, [main, mount, canArrange, isOpen, closeSheet, openSheet, t]);
 	const move = (from: string, to: string, after: boolean) => {
 		if (!sameBand(from, to)) return;
 		const ids = ordinary.map(({ id }) => id);
@@ -251,12 +251,7 @@ function PersonalProjectRail({ root, model, register }: Props) {
 						<>
 							{scope.picker}
 							<output data-pin-notice="">
-								{notice && (
-									<>
-										{notice.state}
-										<span> {notice.name}</span>
-									</>
-								)}
+								{notice && t(notice.pinned ? "pinnedNotice" : "unpinnedNotice", notice.name)}
 							</output>
 						</>,
 						mount.projectsHeader,
@@ -268,7 +263,7 @@ function PersonalProjectRail({ root, model, register }: Props) {
 					<Stack align="stretch" gap="small">
 						{main && (
 							<Stack gap="small" align="stretch">
-								{(Object.keys(sortNames) as Sort[]).map((mode) => (
+								{sortModes.map((mode) => (
 									<Button
 										key={mode}
 										hierarchy={mode === sort ? "secondary" : "tertiary"}
@@ -279,7 +274,7 @@ function PersonalProjectRail({ root, model, register }: Props) {
 											closeSheet();
 										}}
 									>
-										{sortNames[mode]}
+										{t(mode === "manual" ? "sortManual" : mode === "recent" ? "sortRecent" : "sortAlpha")}
 									</Button>
 								))}
 							</Stack>

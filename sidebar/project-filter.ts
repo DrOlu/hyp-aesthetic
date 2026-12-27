@@ -38,11 +38,13 @@ export function projectsFor(projects: readonly string[], tags: readonly Tag[], f
 	};
 }
 
+export type EmptyReason = "allTagged" | "noMatch";
+
 export function emptyMessage(
 	filter: Filter,
 	result: ReturnType<typeof projectsFor>,
 	status: "ready" | "pending" | "failed",
-) {
+): EmptyReason | null {
 	if (status !== "ready" || filter.length === 0 || result.matches.size) return null;
-	return filter === "untagged" && result.total > 0 ? "All projects are tagged." : "No matching projects.";
+	return filter === "untagged" && result.total > 0 ? "allTagged" : "noMatch";
 }

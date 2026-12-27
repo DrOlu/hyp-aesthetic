@@ -1,6 +1,7 @@
 import { Input } from "@earendil-works/elanor-react";
-import { CheckIcon, CloseIcon, Popover, SettingsIcon, usePopup } from "@earendil-works/pi-roam/v1/web";
+import { CheckIcon, CloseIcon, Popover, SettingsIcon, useMessages, usePopup } from "@earendil-works/pi-roam/v1/web";
 import { type KeyboardEvent, type RefObject, useLayoutEffect, useRef, useState } from "react";
+import { messages } from "./messages.ts";
 import type { Sort } from "./order.ts";
 import type { Filter } from "./project-filter.ts";
 import styles from "./tags.module.css";
@@ -31,6 +32,7 @@ function Funnel({ active }: { active: boolean }) {
 }
 
 export function Organize({ trigger, sort, tags, filter, total, untagged, select, revision, manage }: Props) {
+	const { t } = useMessages(messages);
 	const popup = usePopup();
 	const handingOff = useRef(false);
 	const [query, setQuery] = useState("");
@@ -38,8 +40,10 @@ export function Organize({ trigger, sort, tags, filter, total, untagged, select,
 	const ids = filter === "untagged" ? ["untagged"] : filter;
 	const active = ids.length > 0;
 	const names =
-		filter === "untagged" ? ["Untagged"] : filter.map((id) => tags.find((t) => t.id === id)?.label ?? "Loading…");
-	const label = `Filter projects: ${names.join(", ") || "All projects"}`;
+		filter === "untagged"
+			? [t("untagged")]
+			: filter.map((id) => tags.find((tag) => tag.id === id)?.label ?? t("loading"));
+	const label = t("filterProjectsLabel", names.join(", ") || t("allProjects"));
 	const term = query.trim().toLocaleLowerCase();
 	const matching = tags.filter((t) => t.label.toLocaleLowerCase().includes(term));
 	useLayoutEffect(() => {
@@ -109,7 +113,7 @@ export function Organize({ trigger, sort, tags, filter, total, untagged, select,
 						data-sort={sort}
 						data-revision={revision}
 						aria-label={label}
-						title={active ? label : "Filter projects by tag"}
+						title={active ? label : t("filterByTag")}
 					/>
 				}
 			>
@@ -120,8 +124,8 @@ export function Organize({ trigger, sort, tags, filter, total, untagged, select,
 					type="button"
 					className={styles.clear}
 					data-clear-tag=""
-					aria-label="Clear tag filter"
-					title="Clear tag filter"
+					aria-label={t("clearTagFilter")}
+					title={t("clearTagFilter")}
 					onClick={() => {
 						select("");
 						trigger.current?.focus({ preventScroll: true });
@@ -135,7 +139,7 @@ export function Organize({ trigger, sort, tags, filter, total, untagged, select,
 					<Popover.Popup
 						onKeyDown={key}
 						className={styles.menu}
-						aria-label="Filter projects"
+						aria-label={t("filterProjects")}
 						initialFocus={false}
 						finalFocus={() => {
 							const restore = !handingOff.current;
@@ -146,22 +150,22 @@ export function Organize({ trigger, sort, tags, filter, total, untagged, select,
 						<div className={styles.panel} data-organize="root" tabIndex={-1} ref={body}>
 							{tags.length > 10 && (
 								<Input
-									aria-label="Find a tag"
-									placeholder="Find a tag…"
+									aria-label={t("findTag")}
+									placeholder={t("findTagPlaceholder")}
 									data-tag-search=""
 									value={query}
 									onValueChange={setQuery}
 								/>
 							)}
 							<div className={styles.choices}>
-								{tagButton({ id: "", label: "All projects", count: total })}
+								{tagButton({ id: "", label: t("allProjects"), count: total })}
 								{matching.map(tagButton)}
 								{term && !matching.length && (
 									<div aria-live="polite" className={styles.info}>
-										No matching tags
+										{t("noMatchingTags")}
 									</div>
 								)}
-								{untagged > 0 && !term && tagButton({ id: "untagged", label: "Untagged", count: untagged })}
+								{untagged > 0 && !term && tagButton({ id: "untagged", label: t("untagged"), count: untagged })}
 							</div>
 							<button
 								type="button"
@@ -175,7 +179,7 @@ export function Organize({ trigger, sort, tags, filter, total, untagged, select,
 								}}
 							>
 								<SettingsIcon />
-								Manage Tag
+								{t("manageTags")}
 							</button>
 						</div>
 					</Popover.Popup>

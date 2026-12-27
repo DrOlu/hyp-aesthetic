@@ -1,3 +1,12 @@
+## [0.4.1] — 2026-12-27
+
+- **State, i18n and edge fixes**: renamed leftover upstream `data-son-*` attributes and MIME to `data-hyp-aesthetic-*` /
+  `application/x-hyp-aesthetic-project` across TS and CSS; filter/sort/menu/editor/library/tag-filter/project-menu/chat-menu
+  strings now come from translated en/de messages (sort modes, hints, empty states, save conflicts, pin announcements,
+  error/loading labels); empty-filter reasons are codes translated by the UI; chat menu Move label translates without
+  relying on English text; filter and manage-tags focus/loading/empty states keep their copy in the active locale.
+- Tests: empty-state reason codes and existing theme/sidebar/page suites.
+
 # Changelog
 
 ## [0.4.0] — 2026-12-26

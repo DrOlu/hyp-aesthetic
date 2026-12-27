@@ -7,9 +7,11 @@ import {
 	DeleteIcon,
 	EditIcon,
 	SheetFrame,
+	useMessages,
 } from "@earendil-works/pi-roam/v1/web";
 import { useRef, useState } from "react";
 import type { Item, Library } from "./library.ts";
+import { messages } from "./messages.ts";
 import { normalized, reserved } from "./names.ts";
 import styles from "./tags.module.css";
 
@@ -41,12 +43,13 @@ function NameField({
 	busy: boolean;
 	confirm: string;
 }) {
+	const { t } = useMessages(messages);
 	const [name, setName] = useState(initial?.label ?? "");
 	const value = normalized(name);
 	const issue = reserved(value)
-		? "That name is used by the project filter."
-		: tags.some((t) => t.id !== initial?.id && normalized(t.label) === value)
-			? "That tag already exists."
+		? t("reservedName")
+		: tags.some((tag) => tag.id !== initial?.id && normalized(tag.label) === value)
+			? t("tagExists")
 			: "";
 	return (
 		<form
@@ -59,8 +62,8 @@ function NameField({
 			<div className={styles.horizontal}>
 				<Input
 					autoFocus
-					aria-label="Tag name"
-					placeholder="Tag name"
+					aria-label={t("tagName")}
+					placeholder={t("tagName")}
 					data-new-name=""
 					maxLength={64}
 					value={name}
@@ -69,7 +72,7 @@ function NameField({
 				<Button hierarchy="secondary" type="submit" data-confirm-name="" disabled={!value || !!issue || busy}>
 					{confirm}
 				</Button>
-				<IconButton aria-label="Cancel name change" type="button" hierarchy="tertiary" onClick={onCancel}>
+				<IconButton aria-label={t("cancelNameChange")} type="button" hierarchy="tertiary" onClick={onCancel}>
 					<CloseIcon />
 				</IconButton>
 			</div>
@@ -82,6 +85,7 @@ function NameField({
 	);
 }
 export function ProjectEditor({ item, library, busy, save, close, back }: Props & { item: Item; back: () => void }) {
+	const { t } = useMessages(messages);
 	const [base, setBase] = useState(library);
 	const [chosen, setChosen] = useState(() => base.views.filter((t) => t.projects.includes(item.id)).map((t) => t.id));
 	const [added, setAdded] = useState<Tag[]>([]);
@@ -127,7 +131,7 @@ export function ProjectEditor({ item, library, busy, save, close, back }: Props 
 				type="button"
 				className={styles.option}
 				data-tag-cancel=""
-				aria-label="Back to project actions"
+				aria-label={t("backToProject")}
 				disabled={busy}
 				onClick={back}
 			>
@@ -139,8 +143,8 @@ export function ProjectEditor({ item, library, busy, save, close, back }: Props 
 					ref={input}
 					maxLength={64}
 					data-find-tag=""
-					aria-label="Find or create tag"
-					placeholder="Find or create tag…"
+					aria-label={t("findOrCreateTag")}
+					placeholder={t("findOrCreateTagPlaceholder")}
 					value={query}
 					onValueChange={setQuery}
 					onKeyDown={(e) => {
@@ -157,12 +161,12 @@ export function ProjectEditor({ item, library, busy, save, close, back }: Props 
 					!current &&
 					(reserved(term) ? (
 						<div className={styles.hint} aria-live="polite">
-							That name is used by the project filter.
+							{t("reservedName")}
 						</div>
 					) : (
 						<button type="button" className={styles.option} data-create-tag="" onClick={create} disabled={busy}>
 							<AddIcon />
-							<span className={styles.crop}>Create “{query.trim()}”</span>
+							<span className={styles.crop}>{t("createTagNamed", query.trim())}</span>
 						</button>
 					))}
 				{matching.map((tag) => (
@@ -181,16 +185,17 @@ export function ProjectEditor({ item, library, busy, save, close, back }: Props 
 						</span>
 					</button>
 				))}
-				{!tags.length && !term && <div className={styles.hint}>Type a name to create your first tag.</div>}
+				{!tags.length && !term && <div className={styles.hint}>{t("typeFirstTag")}</div>}
 			</div>
 			{conflict && !busy ? (
 				<div className={styles.hint} aria-live="polite">
-					Tags changed in another tab. Latest tags:{" "}
-					{library.views
-						.filter((t) => t.projects.includes(item.id))
-						.map((t) => t.label)
-						.join(", ") || "none"}
-					.
+					{t(
+						"tagsChangedLatest",
+						library.views
+							.filter((tag) => tag.projects.includes(item.id))
+							.map((tag) => tag.label)
+							.join(", ") || t("none"),
+					)}
 					<Button
 						hierarchy="secondary"
 						onClick={() => {
@@ -198,32 +203,33 @@ export function ProjectEditor({ item, library, busy, save, close, back }: Props 
 							setError("");
 						}}
 					>
-						Review and keep choices
+						{t("reviewKeep")}
 					</Button>
 				</div>
 			) : duplicate ? (
 				<div className={styles.hint} role="alert">
-					That tag now exists. Go back and reopen Edit tags.
+					{t("tagNowExists")}
 				</div>
 			) : (
 				error && <div role="alert">{error}</div>
 			)}
 			<div className={styles.save}>
 				<Button data-tag-save="" pending={busy} disabled={conflict || duplicate || !!term} onClick={apply}>
-					Save
+					{t("save")}
 				</Button>
 			</div>
 		</div>
 	);
 }
 export function Editor({ library, busy, save, close }: Props) {
+	const { t } = useMessages(messages);
 	const [editing, setEdit] = useState(library.views.length ? "" : "new");
 	const [deleting, setDeleting] = useState("");
 	const [error, setError] = useState("");
 	const [snapshot, setSnapshot] = useState<Library | undefined>(library.views.length ? undefined : library);
 	const base = snapshot ?? library;
 	const conflict = base.revision !== library.revision;
-	const latest = library.views.find((t) => t.id === (editing || deleting));
+	const latest = library.views.find((tag) => tag.id === (editing || deleting));
 	const reset = () => {
 		setEdit("");
 		setDeleting("");
@@ -241,66 +247,62 @@ export function Editor({ library, busy, save, close }: Props) {
 		else reset();
 	}
 	return (
-		<SheetFrame title="Manage Tag" onClose={close}>
+		<SheetFrame title={t("manageTagsTitle")} onClose={close}>
 			<div className={styles.sheet} data-tag-library="">
-				<div className={styles.hint}>
-					{library.views.length
-						? "Private to you. Renaming a tag updates it everywhere you use it."
-						: "Create a private tag, then assign it from a project’s ⋯ menu."}
-				</div>
+				<div className={styles.hint}>{library.views.length ? t("privateHintExisting") : t("privateHintEmpty")}</div>
 				<div className={styles.list}>
-					{sorted(base.views).map((t) =>
-						editing === t.id ? (
+					{sorted(base.views).map((tag) =>
+						editing === tag.id ? (
 							<NameField
-								key={t.id}
-								initial={t}
+								key={tag.id}
+								initial={tag}
 								tags={library.views}
 								busy={busy || conflict}
-								confirm="Save"
+								confirm={t("save")}
 								onCancel={reset}
-								commit={(updated) => commit(library.views.map((tag) => (tag.id === t.id ? updated : tag)))}
+								commit={(updated) => commit(library.views.map((row) => (row.id === tag.id ? updated : row)))}
 							/>
-						) : deleting === t.id ? (
-							<div key={t.id} className={styles.confirm} role="alert">
-								<strong>Delete “{t.label}” everywhere?</strong>
-								<div className={styles.hint}>Only the tag is removed. Your projects and chats stay.</div>
+						) : deleting === tag.id ? (
+							<div key={tag.id} className={styles.confirm} role="alert">
+								<strong>{t("deleteEverywhere", tag.label)}</strong>
+								<div className={styles.hint}>{t("deleteHint")}</div>
 								<div className={styles.horizontal}>
 									<Button hierarchy="secondary" onClick={reset}>
-										Cancel
+										{t("cancel")}
 									</Button>
 									<Button
 										data-delete-confirm=""
 										disabled={conflict}
 										pending={busy}
-										onClick={() => commit(library.views.filter((v) => v.id !== t.id))}
+										onClick={() => commit(library.views.filter((v) => v.id !== tag.id))}
 									>
-										Delete tag
+										{t("deleteTag")}
 									</Button>
 								</div>
 							</div>
 						) : (
-							<div key={t.id} className={styles.manageRow}>
-								<span className={styles.rowTitle}>{t.label}</span>
+							<div key={tag.id} className={styles.manageRow}>
+								<span className={styles.rowTitle}>{tag.label}</span>
 								<IconButton
 									hierarchy="tertiary"
-									data-rename-tag={t.id}
-									title="Rename"
-									aria-label={`Rename ${t.label}`}
+									data-rename-tag={tag.id}
+									title={t("rename")}
+									aria-label={t("renameNamed", tag.label)}
 									onClick={() => {
 										begin();
-										setEdit(t.id);
+										setEdit(tag.id);
 									}}
 								>
 									<EditIcon />
 								</IconButton>
 								<IconButton
 									hierarchy="tertiary"
-									data-delete-tag={t.id}
-									title="Delete"
-									aria-label={`Delete ${t.label}`}
+									data-delete-tag={tag.id}
+									title={t("delete")}
+									aria-label={t("deleteNamed", tag.label)}
 									onClick={() => {
 										begin();
-										setDeleting(t.id);
+										setDeleting(tag.id);
 									}}
 								>
 									<DeleteIcon />
@@ -312,7 +314,7 @@ export function Editor({ library, busy, save, close }: Props) {
 						<NameField
 							tags={library.views}
 							busy={busy || conflict}
-							confirm="Create"
+							confirm={t("create")}
 							onCancel={reset}
 							commit={(newItem) => commit([...library.views, newItem])}
 						/>
@@ -326,18 +328,14 @@ export function Editor({ library, busy, save, close }: Props) {
 								setEdit("new");
 							}}
 						>
-							Create tag…
+							{t("createTag")}
 						</Button>
 					)}
 				</div>
 				{conflict && !busy && (
 					<div aria-live="polite">
-						Tags changed in another tab.{" "}
-						{latest
-							? `Current name: ${latest.label}.`
-							: editing === "new"
-								? "Check the updated library before creating."
-								: "This tag was deleted."}
+						{t("tagsChangedOther")}{" "}
+						{latest ? t("currentName", latest.label) : editing === "new" ? t("checkUpdated") : t("tagDeleted")}
 						{latest || editing === "new" ? (
 							<Button
 								hierarchy="secondary"
@@ -347,11 +345,11 @@ export function Editor({ library, busy, save, close }: Props) {
 									setError("");
 								}}
 							>
-								Review latest and keep draft
+								{t("reviewLatestKeep")}
 							</Button>
 						) : (
 							<Button hierarchy="secondary" onClick={reset}>
-								Dismiss
+								{t("dismiss")}
 							</Button>
 						)}
 					</div>
@@ -359,7 +357,7 @@ export function Editor({ library, busy, save, close }: Props) {
 				{error && <div role="alert">{error}</div>}
 				<div className={styles.footer}>
 					<Button hierarchy="secondary" data-tag-done="" onClick={close}>
-						Done
+						{t("done")}
 					</Button>
 				</div>
 			</div>
