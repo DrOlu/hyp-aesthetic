@@ -1,8 +1,8 @@
 # Atelier
 
-An OpenShip-inspired theme for Pi Roam — close to the clean, neutral look and feel of [OpenShip](https://github.com/oblien/openship), including its Gellix typeface.
+Atelier — the **Vellum & Ink** theme for Pi Roam: a tactile, editorial refresh with Gellix typography, warm porcelain paper in light, midnight ink in dark, cobalt accents, satin side panels and a calmer reading rhythm. Rooted in the clean OpenShip language.
 
-Atelier retunes Pi Roam's design tokens and layers a small set of panel and typography rules through its web facet. Host layouts and Elanor components remain intact: white surfaces on cool-neutral panels, black/white primary actions, rounded controls, quiet dividers and Gellix everywhere.
+Atelier retunes Pi Roam's design tokens and layers panel, component and typography rules through its web facet. Host layouts and Elanor components remain intact: layered surfaces, rounded controls, quiet dividers and Gellix everywhere.
 
 ## What it includes
 
@@ -15,18 +15,27 @@ Atelier retunes Pi Roam's design tokens and layers a small set of panel and typo
 
 ## What it changes
 
-### OpenShip look and feel
-- **Light:** `#f9f9f9` page, white main pane, `#fafafb` side panels with a `#e9e9ec` edge, soft sheen and soft shadow, white dialogs/cards, `#f4f4f5` filled fields and a gentle black pill language for primary actions and switches.
-- **Dark:** `#050506` canvas, `#0c0c0d` main pane, `#383840` side panels, `#141415` surfaces, white primary/selected controls with dark text, and near-black filled fields.
-- **Status colours:** Tailwind-like emerald, amber, red, blue and violet/indigo accents, with an indigo selection wash.
-- **Geometry:** 12px controls/cards and 16px large surfaces, matching OpenShip's rounded controls; OpenShip-style layered popup/dropdown shadows and a minimal sticky shadow.
+### Vellum & Ink palette (0.5.0)
+- **Light ("Vellum"):** `#f5f2ec` warm canvas, `#fcfbf9` main pane with a faint cobalt and amber glow at the top and a 22px dot grain, `#efebe3` satin side panels with a `#dbd4c8` edge, white raised cards, `#f2eee6` filled fields, ink `#1b1a17` text, cobalt `#3f3ad8` primary actions and a `#d9d8ff` selection wash.
+- **Dark ("Ink"):** `#07070b` canvas, `#0b0c11` main pane with a cobalt glow and dot grain, `#12141c` side panels with a `#232633` edge, `#14161e` surfaces, periwinkle `#a9b6ff` primary/selected controls with `#0a0c1a` text and `#181a23` filled fields.
+- **Status colours:** emerald `#0d7a54` / `#3dd68c`, amber `#a35c05` / `#f5c044`, red `#c6322f` / `#fb7a80`, cobalt links `#2f46c8` / `#8fb4ff`.
+- **Depth:** layered card, popup and composer shadows with hairline edges and inner highlights; a cobalt-to-sky gradient on the Send key and tab indicator.
+- **Geometry:** 10–14px controls and cards, 18px composer and large surfaces; elanor popups keep layered elevation and pill controls.
 - **Side panels:** kept visually separate from the main pane on wide screens; narrow layouts that hide the sidebar keep the full-width main pane.
 
 ### Font: Gellix
 - **Gellix** (OpenShip's interface font, from `cdn.oblien.com/fonts`) is bundled offline in `fonts/` at weights 400, 500, 600 and 700 and loaded through `FontFace` with `?url` assets.
 - Headings: Gellix 600 with tight tracking.
-- Controls and labels: 14px Gellix 500; supporting metadata: 13px; body 16px Gellix 400; assistant replies 14px at 1.4 line height; secondary prose 13px; inline code 12px; code blocks 13px.
+- Controls and labels: 14px Gellix 500; supporting metadata: 13px; body 16px Gellix 400; assistant replies 15px at 1.62 line height; secondary prose 14px; inline code 12px; code blocks 13px.
 - Code keeps the OpenShip mono stack: JetBrains Mono → Fira Code → Niphra Mono → Menlo.
+
+### Vellum & Ink facelift (0.5.0)
+- **Canvas and chrome:** warm paper in light, midnight ink in dark, with a top-only cobalt/amber glow and a faint 22px dot grain; hairline header band; satin side panels with a cobalt top aura and layered shadow.
+- **Sidebar:** 10px row pills, an inset cobalt accent rail and tinted ring on the current page, tabular metadata, softer icon buttons.
+- **Tabs, buttons and chips:** paper-card active tabs with hairline ring and soft shadow; 10px button radii; pill chips with hover; copy buttons with hairline hover.
+- **Reading surface:** Gellix 15px/1.62 prose; clearer h1–h4 scale; cobalt list markers; gradient-washed blockquotes with an accent bar; underlined-on-hover links; framed 14px code blocks with an uppercase header strip and paper inline-code chips; rounded 14px tables with crisp uppercase headers.
+- **Chat and composer:** cobalt-washed user bubbles with an asymmetric corner and soft glow; floating paper composer with a cobalt focus bloom; gradient Send key with inset highlight; reduced-motion users still get no transitions.
+- **Fixes:** the dock-line fade above the composer now paints the content paper so the glow cut stays invisible; three-layer background sizing lets the dot grain repeat without stretching the glow.
 
 ### Studio polish (0.3.0)
 - **Sidebar eyes:** tiny uppercase letter-spaced group labels, soft neutral selected pills with hairline ring, quieter hover states and rounded icon buttons.

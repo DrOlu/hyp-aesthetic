@@ -1,3 +1,13 @@
+## [0.5.0] — 2027-01-01
+
+- **Vellum & Ink facelift**: light is now warm porcelain ("Vellum", `#f5f2ec` canvas, `#fcfbf9` pane, `#efebe3` sidebar, ink text, cobalt `#3f3ad8` accent); dark is midnight ink ("Ink", `#07070b` canvas, `#0b0c11` pane, `#12141c` sidebar, `#14161e` surfaces, periwinkle `#a9b6ff` accent). Contrast pairs re-checked for WCAG AAA/AA.
+- **Canvas**: top-only cobalt/amber glow plus a faint 22px dot grain; hairline header band; satin side panels with a cobalt aura and layered shadow; dock-line fade above the composer paints the content paper so no band shows over the glow.
+- **Sidebar**: 10px row pills, inset cobalt accent rail and tinted ring on the current page, tabular metadata, softer icon buttons.
+- **Tabs, buttons and chips**: paper-card active tabs, 10px button radii, pill chips with hover, copy buttons with hairline hover.
+- **Reading surface**: Gellix 15px/1.62 prose, clearer h1–h4 scale, cobalt list markers, gradient-washed blockquotes with accent bar, hover-underlined links; code blocks with uppercase header strip (14px radius), paper inline-code chips, rounded 14px tables with crisp uppercase headers.
+- **Chat and composer**: cobalt-washed user bubbles with asymmetric corner and soft glow; floating paper composer with cobalt focus bloom and gradient Send key with inset highlight; reduced-motion coverage for all new transitions.
+- **Tests/docs**: palette updated in `contract.ts`; theme, sidebar and page suites re-run; README describes the Vellum & Ink palette and facelift.
+
 ## [0.4.1] — 2026-12-27
 
 - **State, i18n and edge fixes**: renamed leftover upstream `data-son-*` attributes and MIME to `data-hyp-aesthetic-*` /
