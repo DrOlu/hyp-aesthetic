@@ -234,100 +234,108 @@
 	--primitive-dimension-radius-200: 0.75rem;
 	--primitive-dimension-radius-300: 1rem;
 
-	/* Atelier palette — light scheme ("Vellum": warm porcelain, ink text, cobalt accent). */
-	--hyp-canvas: #f5f2ec;
-	--hyp-content: #fcfbf9;
-	--hyp-sidebar: #efebe3;
-	--hyp-sidebar-border: #dbd4c8;
-	--hyp-sidebar-shadow: inset -1px 0 0 rgb(27 26 24 / 0.05), 18px 0 40px -28px rgb(27 26 24 / 0.28);
-	--hyp-sidebar-glow: rgb(63 58 216 / 0.1);
-	--hyp-header-sheen: rgb(255 255 255 / 0.7);
+	/* Atelier palette — light scheme ("Reactor": grey page, white cards, shaded rail, brand red-orange contrast). */
+	--hyp-canvas: #f9f9f9;
+	--hyp-content: #f9f9f9;
+	--hyp-sidebar: #e2e2e2;
+	--hyp-sidebar-border: #c9c9c9;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(0 0 0 / 0.05), 10px 0 24px -22px rgb(0 0 0 / 0.22);
 	--hyp-surface: #ffffff;
-	--hyp-media: #121110;
-	--hyp-skeleton: #ece7dd;
-	--hyp-activity: rgb(27 26 24 / 0.045);
-	--hyp-backdrop: rgb(27 26 24 / 0.3);
-	--hyp-scrim: rgb(27 26 24 / 0.45);
-	--hyp-scrim-hover: rgb(27 26 24 / 0.16);
-	--hyp-fill-quiet: #f2eee6;
-	--hyp-fill-quiet-hover: #ebe6dc;
-	--hyp-fill-quiet-active: #e2dcd0;
-	--hyp-accent: #3f3ad8;
-	--hyp-accent-hover: #3530c4;
-	--hyp-accent-active: #2b27ad;
-	--hyp-selected: #3f3ad8;
-	--hyp-selected-hover: #3530c4;
-	--hyp-selected-active: #2b27ad;
-	--hyp-inverse: #1b1a17;
-	--hyp-inverse-hover: #2f2d28;
-	--hyp-inverse-active: #0d0c0a;
-	--hyp-border: #8c8577;
-	--hyp-border-soft: #e3ddd2;
-	--hyp-border-edge: rgb(27 26 24 / 0.08);
-	--hyp-border-hover: #c3bbad;
-	--hyp-text: #1b1a17;
-	--hyp-text-secondary: #5c574f;
-	--hyp-link: #2f46c8;
-	--hyp-positive: #0d7a54;
-	--hyp-warning: #a35c05;
-	--hyp-negative: #c6322f;
+	--hyp-media: #000000;
+	--hyp-skeleton: #ededed;
+	--hyp-activity: rgb(0 0 0 / 0.045);
+	--hyp-backdrop: rgb(0 0 0 / 0.28);
+	--hyp-scrim: rgb(0 0 0 / 0.45);
+	--hyp-scrim-hover: rgb(0 0 0 / 0.16);
+	--hyp-fill-quiet: #f1f1f1;
+	--hyp-fill-quiet-hover: #e8e8e8;
+	--hyp-fill-quiet-active: #dfdfdf;
+	--hyp-accent: #171717;
+	--hyp-accent-hover: #2e2e2e;
+	--hyp-accent-active: #050505;
+	--hyp-selected: #171717;
+	--hyp-selected-hover: #2e2e2e;
+	--hyp-selected-active: #050505;
+	--hyp-inverse: #171717;
+	--hyp-inverse-hover: #2e2e2e;
+	--hyp-inverse-active: #050505;
+	--hyp-border: #8a8a8a;
+	--hyp-border-soft: #e8e8e8;
+	--hyp-border-edge: rgb(0 0 0 / 0.08);
+	--hyp-border-hover: #a3a3a3;
+	--hyp-text: #1a1a1a;
+	--hyp-text-secondary: #5f5f5f;
+	--hyp-link: #c61c10;
+	--hyp-positive: #047857;
+	--hyp-warning: #b45309;
+	--hyp-negative: #cc1e1e;
 	--hyp-on-accent: #ffffff;
-	--hyp-on-quiet: #1b1a17;
+	--hyp-on-quiet: #1a1a1a;
 	--hyp-on-inverse: #ffffff;
 	--hyp-on-media: #ffffff;
 	--hyp-on-send: #ffffff;
-	--hyp-ghost-hover: rgb(27 26 24 / 0.045);
-	--hyp-ghost-active: rgb(27 26 24 / 0.085);
-	--hyp-ghost-neutral-hover: rgb(27 26 24 / 0.05);
-	--hyp-ghost-neutral-active: rgb(27 26 24 / 0.09);
-	--hyp-ghost-negative-hover: rgb(198 50 47 / 0.08);
-	--hyp-ghost-negative-active: rgb(198 50 47 / 0.14);
-	--hyp-ghost-positive-hover: rgb(13 122 84 / 0.08);
-	--hyp-ghost-positive-active: rgb(13 122 84 / 0.14);
-	--hyp-ghost-warning-hover: rgb(163 92 5 / 0.08);
-	--hyp-ghost-warning-active: rgb(163 92 5 / 0.14);
-	--hyp-focus-ring: #3f3ad8;
-	--hyp-focus-halo: rgb(63 58 216 / 0.22);
-	--hyp-focus-halo-negative: rgb(198 50 47 / 0.22);
-	--hyp-focus-accent-halo: rgb(63 58 216 / 0.16);
-	--hyp-shadow-popup: 0 24px 60px -12px rgb(27 26 24 / 0.22), 0 8px 20px -8px rgb(27 26 24 / 0.12);
-	--hyp-shadow-sticky: 0 1px 2px rgb(27 26 24 / 0.05);
-	--hyp-selection-bg: #d9d8ff;
-	--hyp-selection-fg: #17161c;
-	--hyp-scrollbar: #c9c2b5;
+	--hyp-ghost-hover: rgb(0 0 0 / 0.05);
+	--hyp-ghost-active: rgb(0 0 0 / 0.09);
+	--hyp-ghost-neutral-hover: rgb(0 0 0 / 0.055);
+	--hyp-ghost-neutral-active: rgb(0 0 0 / 0.1);
+	--hyp-ghost-negative-hover: rgb(204 30 30 / 0.08);
+	--hyp-ghost-negative-active: rgb(204 30 30 / 0.14);
+	--hyp-ghost-positive-hover: rgb(4 120 87 / 0.08);
+	--hyp-ghost-positive-active: rgb(4 120 87 / 0.14);
+	--hyp-ghost-warning-hover: rgb(180 83 9 / 0.08);
+	--hyp-ghost-warning-active: rgb(180 83 9 / 0.14);
+	--hyp-focus-ring: #404040;
+	--hyp-focus-halo: rgb(0 0 0 / 0.18);
+	--hyp-focus-halo-negative: rgb(204 30 30 / 0.22);
+	--hyp-focus-accent-halo: rgb(217 31 18 / 0.18);
+	--hyp-shadow-popup: 0 16px 40px rgb(0 0 0 / 0.1), 0 4px 8px rgb(0 0 0 / 0.06);
+	--hyp-shadow-sticky: 0 1px 2px rgb(0 0 0 / 0.05);
+	--hyp-selection-bg: #262626;
+	--hyp-selection-fg: #f9f9f9;
+	--hyp-scrollbar: #c4c4c4;
 	--hyp-ui-weight: 400;
 	--hyp-ui-emphasis: 600;
 	--hyp-ui-selected: 500;
-	--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 20%);
-	--hyp-sidebar-active: #e7e4fa;
-	--hyp-sidebar-active-tint: rgb(63 58 216 / 0.12);
-	--hyp-sidebar-active-border: rgb(63 58 216 / 0.22);
-	--hyp-canvas-dot: rgb(27 26 24 / 0.05);
-	--hyp-content-glow:
-		radial-gradient(1000px 440px at 88% -14%, rgb(63 58 216 / 0.07), transparent 66%),
-		radial-gradient(700px 300px at 6% -20%, rgb(234 140 70 / 0.05), transparent 70%);
+	--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.35) 0%, rgb(255 255 255 / 0) 16%);
+	--hyp-sidebar-active: #f0d5d0;
+	--hyp-sidebar-active-border: rgb(217 31 18 / 0.22);
+	--hyp-content-glow: radial-gradient(1000px 400px at 92% -14%, hsl(16 90% 52% / 0.05), transparent 68%);
 	--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-	--hyp-card-shadow-hover: 0 8px 22px -6px rgb(27 26 24 / 0.16), 0 2px 4px rgb(27 26 24 / 0.05);
+	--hyp-card-shadow-hover: 0 8px 22px -8px rgb(0 0 0 / 0.16), 0 2px 4px rgb(0 0 0 / 0.05);
 	--hyp-elevated: #ffffff;
 	--hyp-card-bg: #ffffff;
-	--hyp-bubble-bg: linear-gradient(135deg, #eef0ff 0%, #e7e9ff 100%);
-	--hyp-bubble-border: rgb(63 58 216 / 0.14);
-	--hyp-bubble-shadow: 0 1px 2px rgb(27 26 24 / 0.05), 0 6px 16px -10px rgb(63 58 216 / 0.35);
-	--hyp-code-bg: #f7f4ee;
-	--hyp-code-border: #e4ded2;
-	--hyp-code-header: #f1ece3;
-	--hyp-table-head: #f4f0e8;
-	--hyp-table-hover: rgb(27 26 24 / 0.03);
-	--hyp-chip-bg: #f2eee6;
-	--hyp-chip-bg-hover: #eae4d9;
+	--hyp-bubble-bg: linear-gradient(135deg, hsl(4 85% 46% / 0.96), hsl(8 88% 50% / 0.94), hsl(16 90% 52% / 0.96));
+	--hyp-bubble-border: transparent;
+	--hyp-bubble-shadow: 0 1px 6px hsl(4 85% 48% / 0.28);
+	--hyp-code-bg: #f6f6f6;
+	--hyp-code-border: #e6e6e6;
+	--hyp-code-header: #f0f0f0;
+	--hyp-table-head: #f4f4f4;
+	--hyp-table-hover: rgb(0 0 0 / 0.025);
+	--hyp-chip-bg: #ededed;
+	--hyp-chip-bg-hover: #e3e3e3;
 	--hyp-composer-bg: #ffffff;
-	--hyp-composer-border: #ded7cb;
-	--hyp-composer-shadow: 0 1px 2px rgb(27 26 24 / 0.05), 0 14px 34px -22px rgb(27 26 24 / 0.28);
-	--hyp-accent-heavy-shadow: rgb(63 58 216 / 0.26);
-	--hyp-send-start: #5b5bf7;
-	--hyp-send-end: #2aa9e8;
-	--hyp-send-shadow: rgb(63 58 216 / 0.34);
-	--hyp-accent-gradient: linear-gradient(135deg, #5b5bf7 0%, #2aa9e8 100%);
+	--hyp-composer-border: #e4e4e4;
+	--hyp-composer-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 26px -20px rgb(0 0 0 / 0.22);
+	--hyp-send-start: hsl(4 85% 46%);
+	--hyp-send-end: hsl(16 90% 52%);
+	--hyp-send-shadow: hsl(4 85% 48% / 0.3);
+	--hyp-accent-gradient: linear-gradient(90deg, hsl(4 85% 46%), hsl(8 88% 50%), hsl(16 90% 52%));
+	--hyp-brand-1: hsl(4 85% 46%);
+	--hyp-brand-2: hsl(8 88% 50%);
+	--hyp-brand-3: hsl(16 90% 52%);
+	--hyp-brand-gradient: linear-gradient(90deg, hsl(4 85% 46%), hsl(8 88% 50%), hsl(16 90% 52%));
+	--hyp-brand-wash: linear-gradient(135deg, hsl(4 85% 50% / 0.18), hsl(16 90% 54% / 0.12));
+	--hyp-brand-wash-soft: linear-gradient(135deg, hsl(4 85% 50% / 0.1), hsl(16 90% 54% / 0.06));
+	--hyp-brand-bar: hsl(4 85% 48% / 0.85);
+	--hyp-cta-gradient: linear-gradient(
+		to right,
+		hsl(258 90% 66% / 0.92),
+		hsl(240 84% 64% / 0.9),
+		hsl(217 91% 60% / 0.92)
+	);
+	--hyp-cta-shadow: 0 1px 6px hsl(258 90% 66% / 0.25);
+	--hyp-cta-shadow-hover: 0 2px 10px hsl(258 90% 66% / 0.35);
 	/* Atelier type: Gellix interface and display, refined sizes and reading rhythm. */
 	--primitive-font-family-sans-serif: "Gellix", "SF Arabic", system-ui, -apple-system, sans-serif;
 	--primitive-font-family-serif: "Gellix", "SF Arabic", system-ui, -apple-system, sans-serif;
@@ -435,102 +443,108 @@
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-color-scheme]) {
-		/* Atelier palette — dark scheme ("Ink": midnight canvas, cobalt glow, cool neutrals). */
-		--hyp-canvas: #07070b;
-		--hyp-content: #0b0c11;
-		--hyp-sidebar: #12141c;
-		--hyp-sidebar-border: #232633;
-		--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06), 18px 0 42px -28px rgb(0 0 0 / 0.85);
-		--hyp-sidebar-glow: rgb(129 140 248 / 0.16);
-		--hyp-header-sheen: rgb(255 255 255 / 0.03);
-		--hyp-surface: #14161e;
+		/* Atelier palette — dark scheme ("Reactor": hard black page, lifted cards, #222 rail, lifted red-orange brand). */
+		--hyp-canvas: #000000;
+		--hyp-content: #000000;
+		--hyp-sidebar: #222222;
+		--hyp-sidebar-border: #303030;
+		--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06), 12px 0 28px -20px rgb(0 0 0 / 0.85);
+		--hyp-surface: #0d0d0d;
 		--hyp-media: #000000;
-		--hyp-skeleton: #1c1f2a;
+		--hyp-skeleton: #1c1c1c;
 		--hyp-activity: rgb(255 255 255 / 0.045);
 		--hyp-backdrop: rgb(0 0 0 / 0.62);
 		--hyp-scrim: rgb(0 0 0 / 0.74);
 		--hyp-scrim-hover: rgb(0 0 0 / 0.28);
-		--hyp-fill-quiet: #181a23;
-		--hyp-fill-quiet-hover: #20232e;
-		--hyp-fill-quiet-active: #282c39;
-		--hyp-accent: #a9b6ff;
-		--hyp-accent-hover: #c3ccff;
-		--hyp-accent-active: #dde3ff;
-		--hyp-selected: #a9b6ff;
-		--hyp-selected-hover: #c3ccff;
-		--hyp-selected-active: #dde3ff;
-		--hyp-inverse: #f2f3f8;
-		--hyp-inverse-hover: #d6d9e4;
+		--hyp-fill-quiet: #1a1a1a;
+		--hyp-fill-quiet-hover: #232323;
+		--hyp-fill-quiet-active: #2d2d2d;
+		--hyp-accent: #ffffff;
+		--hyp-accent-hover: #e5e5e5;
+		--hyp-accent-active: #d4d4d4;
+		--hyp-selected: #ffffff;
+		--hyp-selected-hover: #e5e5e5;
+		--hyp-selected-active: #d4d4d4;
+		--hyp-inverse: #f2f2f2;
+		--hyp-inverse-hover: #d9d9d9;
 		--hyp-inverse-active: #ffffff;
-		--hyp-border: #6c7287;
-		--hyp-border-soft: #222533;
+		--hyp-border: #6e6e6e;
+		--hyp-border-soft: #1c1c1c;
 		--hyp-border-edge: rgb(255 255 255 / 0.08);
-		--hyp-border-hover: #7f86a0;
-		--hyp-text: #f2f3f8;
-		--hyp-text-secondary: #a2a8bb;
-		--hyp-link: #8fb4ff;
-		--hyp-positive: #3dd68c;
-		--hyp-warning: #f5c044;
-		--hyp-negative: #fb7a80;
-		--hyp-on-accent: #0a0c1a;
-		--hyp-on-quiet: #e6e8f0;
-		--hyp-on-inverse: #0a0c1a;
+		--hyp-border-hover: #8a8a8a;
+		--hyp-text: #f2f2f2;
+		--hyp-text-secondary: #a3a3a3;
+		--hyp-link: #f9652f;
+		--hyp-positive: #34d399;
+		--hyp-warning: #fbbf24;
+		--hyp-negative: #f87171;
+		--hyp-on-accent: #000000;
+		--hyp-on-quiet: #ededed;
+		--hyp-on-inverse: #000000;
 		--hyp-on-media: #ffffff;
-		--hyp-on-send: #0a0c1a;
+		--hyp-on-send: #000000;
 		--hyp-ghost-hover: rgb(255 255 255 / 0.06);
 		--hyp-ghost-active: rgb(255 255 255 / 0.11);
 		--hyp-ghost-neutral-hover: rgb(255 255 255 / 0.07);
 		--hyp-ghost-neutral-active: rgb(255 255 255 / 0.12);
-		--hyp-ghost-negative-hover: rgb(251 122 128 / 0.12);
-		--hyp-ghost-negative-active: rgb(251 122 128 / 0.2);
-		--hyp-ghost-positive-hover: rgb(61 214 140 / 0.1);
-		--hyp-ghost-positive-active: rgb(61 214 140 / 0.18);
-		--hyp-ghost-warning-hover: rgb(245 192 68 / 0.1);
-		--hyp-ghost-warning-active: rgb(245 192 68 / 0.18);
-		--hyp-focus-ring: #c7d0ff;
-		--hyp-focus-halo: rgb(169 182 255 / 0.28);
-		--hyp-focus-halo-negative: rgb(251 122 128 / 0.35);
-		--hyp-focus-accent-halo: rgb(129 140 248 / 0.24);
-		--hyp-shadow-popup:
-			0 28px 64px -12px rgb(0 0 0 / 0.68), 0 8px 20px -8px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.06);
+		--hyp-ghost-negative-hover: rgb(248 113 113 / 0.12);
+		--hyp-ghost-negative-active: rgb(248 113 113 / 0.2);
+		--hyp-ghost-positive-hover: rgb(52 211 153 / 0.1);
+		--hyp-ghost-positive-active: rgb(52 211 153 / 0.18);
+		--hyp-ghost-warning-hover: rgb(251 191 36 / 0.1);
+		--hyp-ghost-warning-active: rgb(251 191 36 / 0.18);
+		--hyp-focus-ring: #d4d4d4;
+		--hyp-focus-halo: rgb(255 255 255 / 0.22);
+		--hyp-focus-halo-negative: rgb(248 113 113 / 0.35);
+		--hyp-focus-accent-halo: hsl(16 90% 54% / 0.25);
+		--hyp-shadow-popup: 0 20px 48px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.32);
 		--hyp-shadow-sticky: 0 1px 2px rgb(0 0 0 / 0.4);
-		--hyp-selection-bg: #4d46e6;
-		--hyp-selection-fg: #ffffff;
-		--hyp-scrollbar: #363b4a;
+		--hyp-selection-bg: #f2f2f2;
+		--hyp-selection-fg: #000000;
+		--hyp-scrollbar: #3a3a3a;
 		--hyp-ui-weight: 400;
 		--hyp-ui-emphasis: 600;
 		--hyp-ui-selected: 500;
 		--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-		--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 24%);
-		--hyp-sidebar-active: #232838;
-		--hyp-sidebar-active-tint: rgb(129 140 248 / 0.14);
-		--hyp-sidebar-active-border: rgb(169 182 255 / 0.2);
-		--hyp-canvas-dot: rgb(255 255 255 / 0.035);
-		--hyp-content-glow:
-			radial-gradient(1040px 460px at 86% -16%, rgb(99 102 241 / 0.2), transparent 64%),
-			radial-gradient(700px 300px at 4% -24%, rgb(56 189 248 / 0.06), transparent 70%);
-		--hyp-card-shadow-hover: 0 10px 28px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
-		--hyp-elevated: #1a1d26;
-		--hyp-card-bg: #13161e;
-		--hyp-bubble-bg: linear-gradient(135deg, #1c2136 0%, #161a2b 100%);
-		--hyp-bubble-border: rgb(169 182 255 / 0.16);
-		--hyp-bubble-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 24px -14px rgb(99 102 241 / 0.5);
-		--hyp-code-bg: #0f1118;
-		--hyp-code-border: #232637;
-		--hyp-code-header: #12141d;
-		--hyp-table-head: #131622;
+		--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.04) 0%, rgb(255 255 255 / 0) 18%);
+		--hyp-sidebar-active: #3a2520;
+		--hyp-sidebar-active-border: rgb(255 138 92 / 0.25);
+		--hyp-content-glow: radial-gradient(1000px 400px at 92% -14%, hsl(16 94% 58% / 0.08), transparent 66%);
+		--hyp-card-shadow-hover: 0 8px 22px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+		--hyp-elevated: #161616;
+		--hyp-card-bg: #0d0d0d;
+		--hyp-bubble-bg: linear-gradient(135deg, hsl(4 90% 52% / 0.96), hsl(9 92% 56% / 0.94), hsl(16 94% 58% / 0.96));
+		--hyp-bubble-border: transparent;
+		--hyp-bubble-shadow: 0 1px 8px hsl(4 88% 50% / 0.35);
+		--hyp-code-bg: #0d0d0d;
+		--hyp-code-border: #1f1f1f;
+		--hyp-code-header: #141414;
+		--hyp-table-head: #141414;
 		--hyp-table-hover: rgb(255 255 255 / 0.035);
-		--hyp-chip-bg: #181b26;
-		--hyp-chip-bg-hover: #212535;
-		--hyp-composer-bg: #101219;
-		--hyp-composer-border: #262a3a;
-		--hyp-composer-shadow:
-			0 1px 2px rgb(0 0 0 / 0.45), 0 18px 44px -24px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.04);
-		--hyp-accent-heavy-shadow: rgb(129 140 248 / 0.3);
-		--hyp-send-start: #8c9cff;
-		--hyp-send-end: #56c7f5;
-		--hyp-send-shadow: rgb(124 142 255 / 0.32);
-		--hyp-accent-gradient: linear-gradient(135deg, #8c9cff 0%, #56c7f5 100%);
+		--hyp-chip-bg: #333333;
+		--hyp-chip-bg-hover: #424242;
+		--hyp-composer-bg: #0d0d0d;
+		--hyp-composer-border: #262626;
+		--hyp-composer-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 40px -24px rgb(0 0 0 / 0.8);
+		--hyp-send-start: hsl(4 90% 52%);
+		--hyp-send-end: hsl(16 94% 58%);
+		--hyp-send-shadow: hsl(4 88% 50% / 0.32);
+		--hyp-accent-gradient: linear-gradient(90deg, hsl(4 90% 52%), hsl(9 92% 56%), hsl(16 94% 58%));
+		--hyp-brand-1: hsl(4 90% 52%);
+		--hyp-brand-2: hsl(9 92% 56%);
+		--hyp-brand-3: hsl(16 94% 58%);
+		--hyp-brand-gradient: linear-gradient(90deg, hsl(4 90% 52%), hsl(9 92% 56%), hsl(16 94% 58%));
+		--hyp-brand-wash: linear-gradient(135deg, hsl(4 90% 55% / 0.22), hsl(16 92% 58% / 0.15));
+		--hyp-brand-wash-soft: linear-gradient(135deg, hsl(4 90% 55% / 0.14), hsl(16 92% 58% / 0.09));
+		--hyp-brand-bar: hsl(6 90% 56% / 0.9);
+		--hyp-cta-gradient: linear-gradient(
+			to right,
+			hsl(45 96% 65% / 0.9),
+			hsl(25 95% 53% / 0.9),
+			hsl(350 89% 60% / 0.9)
+		);
+		--hyp-cta-shadow: 0 1px 6px hsl(25 95% 53% / 0.25);
+		--hyp-cta-shadow-hover: 0 2px 10px hsl(25 95% 53% / 0.35);
 	}
 
 	:root:not([data-color-scheme]) {
@@ -592,102 +606,103 @@
 }
 
 :root[data-color-scheme="dark"] {
-	/* Atelier palette — dark scheme ("Ink": midnight canvas, cobalt glow, cool neutrals). */
-	--hyp-canvas: #07070b;
-	--hyp-content: #0b0c11;
-	--hyp-sidebar: #12141c;
-	--hyp-sidebar-border: #232633;
-	--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06), 18px 0 42px -28px rgb(0 0 0 / 0.85);
-	--hyp-sidebar-glow: rgb(129 140 248 / 0.16);
-	--hyp-header-sheen: rgb(255 255 255 / 0.03);
-	--hyp-surface: #14161e;
+	/* Atelier palette — dark scheme ("Reactor": hard black page, lifted cards, #222 rail, lifted red-orange brand). */
+	--hyp-canvas: #000000;
+	--hyp-content: #000000;
+	--hyp-sidebar: #222222;
+	--hyp-sidebar-border: #303030;
+	--hyp-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06), 12px 0 28px -20px rgb(0 0 0 / 0.85);
+	--hyp-surface: #0d0d0d;
 	--hyp-media: #000000;
-	--hyp-skeleton: #1c1f2a;
+	--hyp-skeleton: #1c1c1c;
 	--hyp-activity: rgb(255 255 255 / 0.045);
 	--hyp-backdrop: rgb(0 0 0 / 0.62);
 	--hyp-scrim: rgb(0 0 0 / 0.74);
 	--hyp-scrim-hover: rgb(0 0 0 / 0.28);
-	--hyp-fill-quiet: #181a23;
-	--hyp-fill-quiet-hover: #20232e;
-	--hyp-fill-quiet-active: #282c39;
-	--hyp-accent: #a9b6ff;
-	--hyp-accent-hover: #c3ccff;
-	--hyp-accent-active: #dde3ff;
-	--hyp-selected: #a9b6ff;
-	--hyp-selected-hover: #c3ccff;
-	--hyp-selected-active: #dde3ff;
-	--hyp-inverse: #f2f3f8;
-	--hyp-inverse-hover: #d6d9e4;
+	--hyp-fill-quiet: #1a1a1a;
+	--hyp-fill-quiet-hover: #232323;
+	--hyp-fill-quiet-active: #2d2d2d;
+	--hyp-accent: #ffffff;
+	--hyp-accent-hover: #e5e5e5;
+	--hyp-accent-active: #d4d4d4;
+	--hyp-selected: #ffffff;
+	--hyp-selected-hover: #e5e5e5;
+	--hyp-selected-active: #d4d4d4;
+	--hyp-inverse: #f2f2f2;
+	--hyp-inverse-hover: #d9d9d9;
 	--hyp-inverse-active: #ffffff;
-	--hyp-border: #6c7287;
-	--hyp-border-soft: #222533;
+	--hyp-border: #6e6e6e;
+	--hyp-border-soft: #1c1c1c;
 	--hyp-border-edge: rgb(255 255 255 / 0.08);
-	--hyp-border-hover: #7f86a0;
-	--hyp-text: #f2f3f8;
-	--hyp-text-secondary: #a2a8bb;
-	--hyp-link: #8fb4ff;
-	--hyp-positive: #3dd68c;
-	--hyp-warning: #f5c044;
-	--hyp-negative: #fb7a80;
-	--hyp-on-accent: #0a0c1a;
-	--hyp-on-quiet: #e6e8f0;
-	--hyp-on-inverse: #0a0c1a;
+	--hyp-border-hover: #8a8a8a;
+	--hyp-text: #f2f2f2;
+	--hyp-text-secondary: #a3a3a3;
+	--hyp-link: #f9652f;
+	--hyp-positive: #34d399;
+	--hyp-warning: #fbbf24;
+	--hyp-negative: #f87171;
+	--hyp-on-accent: #000000;
+	--hyp-on-quiet: #ededed;
+	--hyp-on-inverse: #000000;
 	--hyp-on-media: #ffffff;
-	--hyp-on-send: #0a0c1a;
+	--hyp-on-send: #000000;
 	--hyp-ghost-hover: rgb(255 255 255 / 0.06);
 	--hyp-ghost-active: rgb(255 255 255 / 0.11);
 	--hyp-ghost-neutral-hover: rgb(255 255 255 / 0.07);
 	--hyp-ghost-neutral-active: rgb(255 255 255 / 0.12);
-	--hyp-ghost-negative-hover: rgb(251 122 128 / 0.12);
-	--hyp-ghost-negative-active: rgb(251 122 128 / 0.2);
-	--hyp-ghost-positive-hover: rgb(61 214 140 / 0.1);
-	--hyp-ghost-positive-active: rgb(61 214 140 / 0.18);
-	--hyp-ghost-warning-hover: rgb(245 192 68 / 0.1);
-	--hyp-ghost-warning-active: rgb(245 192 68 / 0.18);
-	--hyp-focus-ring: #c7d0ff;
-	--hyp-focus-halo: rgb(169 182 255 / 0.28);
-	--hyp-focus-halo-negative: rgb(251 122 128 / 0.35);
-	--hyp-focus-accent-halo: rgb(129 140 248 / 0.24);
-	--hyp-shadow-popup:
-		0 28px 64px -12px rgb(0 0 0 / 0.68), 0 8px 20px -8px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.06);
+	--hyp-ghost-negative-hover: rgb(248 113 113 / 0.12);
+	--hyp-ghost-negative-active: rgb(248 113 113 / 0.2);
+	--hyp-ghost-positive-hover: rgb(52 211 153 / 0.1);
+	--hyp-ghost-positive-active: rgb(52 211 153 / 0.18);
+	--hyp-ghost-warning-hover: rgb(251 191 36 / 0.1);
+	--hyp-ghost-warning-active: rgb(251 191 36 / 0.18);
+	--hyp-focus-ring: #d4d4d4;
+	--hyp-focus-halo: rgb(255 255 255 / 0.22);
+	--hyp-focus-halo-negative: rgb(248 113 113 / 0.35);
+	--hyp-focus-accent-halo: hsl(16 90% 54% / 0.25);
+	--hyp-shadow-popup: 0 20px 48px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.32);
 	--hyp-shadow-sticky: 0 1px 2px rgb(0 0 0 / 0.4);
-	--hyp-selection-bg: #4d46e6;
-	--hyp-selection-fg: #ffffff;
-	--hyp-scrollbar: #363b4a;
+	--hyp-selection-bg: #f2f2f2;
+	--hyp-selection-fg: #000000;
+	--hyp-scrollbar: #3a3a3a;
 	--hyp-ui-weight: 400;
 	--hyp-ui-emphasis: 600;
 	--hyp-ui-selected: 500;
 	--hyp-card-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-	--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 24%);
-	--hyp-sidebar-active: #232838;
-	--hyp-sidebar-active-tint: rgb(129 140 248 / 0.14);
-	--hyp-sidebar-active-border: rgb(169 182 255 / 0.2);
-	--hyp-canvas-dot: rgb(255 255 255 / 0.035);
-	--hyp-content-glow:
-		radial-gradient(1040px 460px at 86% -16%, rgb(99 102 241 / 0.2), transparent 64%),
-		radial-gradient(700px 300px at 4% -24%, rgb(56 189 248 / 0.06), transparent 70%);
-	--hyp-card-shadow-hover: 0 10px 28px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
-	--hyp-elevated: #1a1d26;
-	--hyp-card-bg: #13161e;
-	--hyp-bubble-bg: linear-gradient(135deg, #1c2136 0%, #161a2b 100%);
-	--hyp-bubble-border: rgb(169 182 255 / 0.16);
-	--hyp-bubble-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 24px -14px rgb(99 102 241 / 0.5);
-	--hyp-code-bg: #0f1118;
-	--hyp-code-border: #232637;
-	--hyp-code-header: #12141d;
-	--hyp-table-head: #131622;
+	--hyp-sidebar-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.04) 0%, rgb(255 255 255 / 0) 18%);
+	--hyp-sidebar-active: #3a2520;
+	--hyp-sidebar-active-border: rgb(255 138 92 / 0.25);
+	--hyp-content-glow: radial-gradient(1000px 400px at 92% -14%, hsl(16 94% 58% / 0.08), transparent 66%);
+	--hyp-card-shadow-hover: 0 8px 22px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+	--hyp-elevated: #161616;
+	--hyp-card-bg: #0d0d0d;
+	--hyp-bubble-bg: linear-gradient(135deg, hsl(4 90% 52% / 0.96), hsl(9 92% 56% / 0.94), hsl(16 94% 58% / 0.96));
+	--hyp-bubble-border: transparent;
+	--hyp-bubble-shadow: 0 1px 8px hsl(4 88% 50% / 0.35);
+	--hyp-code-bg: #0d0d0d;
+	--hyp-code-border: #1f1f1f;
+	--hyp-code-header: #141414;
+	--hyp-table-head: #141414;
 	--hyp-table-hover: rgb(255 255 255 / 0.035);
-	--hyp-chip-bg: #181b26;
-	--hyp-chip-bg-hover: #212535;
-	--hyp-composer-bg: #101219;
-	--hyp-composer-border: #262a3a;
-	--hyp-composer-shadow:
-		0 1px 2px rgb(0 0 0 / 0.45), 0 18px 44px -24px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.04);
-	--hyp-accent-heavy-shadow: rgb(129 140 248 / 0.3);
-	--hyp-send-start: #8c9cff;
-	--hyp-send-end: #56c7f5;
-	--hyp-send-shadow: rgb(124 142 255 / 0.32);
-	--hyp-accent-gradient: linear-gradient(135deg, #8c9cff 0%, #56c7f5 100%);
+	--hyp-chip-bg: #333333;
+	--hyp-chip-bg-hover: #424242;
+	--hyp-composer-bg: #0d0d0d;
+	--hyp-composer-border: #262626;
+	--hyp-composer-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 16px 40px -24px rgb(0 0 0 / 0.8);
+	--hyp-send-start: hsl(4 90% 52%);
+	--hyp-send-end: hsl(16 94% 58%);
+	--hyp-send-shadow: hsl(4 88% 50% / 0.32);
+	--hyp-accent-gradient: linear-gradient(90deg, hsl(4 90% 52%), hsl(9 92% 56%), hsl(16 94% 58%));
+	--hyp-brand-1: hsl(4 90% 52%);
+	--hyp-brand-2: hsl(9 92% 56%);
+	--hyp-brand-3: hsl(16 94% 58%);
+	--hyp-brand-gradient: linear-gradient(90deg, hsl(4 90% 52%), hsl(9 92% 56%), hsl(16 94% 58%));
+	--hyp-brand-wash: linear-gradient(135deg, hsl(4 90% 55% / 0.22), hsl(16 92% 58% / 0.15));
+	--hyp-brand-wash-soft: linear-gradient(135deg, hsl(4 90% 55% / 0.14), hsl(16 92% 58% / 0.09));
+	--hyp-brand-bar: hsl(6 90% 56% / 0.9);
+	--hyp-cta-gradient: linear-gradient(to right, hsl(45 96% 65% / 0.9), hsl(25 95% 53% / 0.9), hsl(350 89% 60% / 0.9));
+	--hyp-cta-shadow: 0 1px 6px hsl(25 95% 53% / 0.25);
+	--hyp-cta-shadow-hover: 0 2px 10px hsl(25 95% 53% / 0.35);
 }
 
 :root[data-color-scheme="dark"] {
@@ -1110,54 +1125,50 @@ html {
 }
 
 /* ══════════════════════════════════════════════════════════════════
- * Atelier 0.5.0 — "Vellum & Ink" facelift
- * A layered, tactile refresh: warm porcelain paper in light, midnight ink
- * in dark, cobalt accents, satin side panels, framed blocks and a calmer
- * reading rhythm. Additive over the host tokens above — no layout changes.
+ * Atelier 0.6.0 — "Reactor" facelift
+ * Mirrors ReactorPro's monochrome surface system — grey page, white cards
+ * and a shaded rail in light; hard black page, lifted cards and an #222
+ * rail in dark — with ReactorPro's signature red → orange contrast:
+ * brand gradient user bubbles, orange-washed active rows with an accent
+ * rail, brand-red links, and the one loud gradient CTA for New.
  * ══════════════════════════════════════════════════════════════════ */
 
-/* Canvas: paper in light, ink in dark, with a faint dot grain under the glow. */
+/* Canvas: flat monochrome page with a whisper of the brand glow at the top. */
 #root [class*="coding_main"] {
 	background-color: var(--hyp-content);
-	background-image: var(--hyp-content-glow), radial-gradient(circle, var(--hyp-canvas-dot) 1px, transparent 1.2px);
-	background-size:
-		auto,
-		auto,
-		22px 22px;
+	background-image: var(--hyp-content-glow);
 }
 
-/* Header band: a hairline bar with a soft top sheen. */
+/* Header band: a single hairline over the page. */
 #root [class*="layout-module_header"] {
-	background-image: linear-gradient(180deg, var(--hyp-header-sheen), transparent);
 	border-bottom: 1px solid var(--hyp-border-edge);
 }
 
-/* Sidebars: satin panel with a cobalt aura at the top and soft separation. */
+/* Sidebars: shaded rail, clearly a step off the page, with a soft sheen. */
 #root aside,
 #root [class*="coding_sidebar"] {
 	background-color: var(--hyp-sidebar);
-	background-image:
-		var(--hyp-sidebar-sheen), radial-gradient(460px 260px at 14% -8%, var(--hyp-sidebar-glow), transparent 72%);
+	background-image: var(--hyp-sidebar-sheen);
 	border-right: 1px solid var(--hyp-sidebar-border);
 	box-shadow: var(--hyp-sidebar-shadow);
 }
 
-/* Sidebar rows: 10px pills, an accent rail on the current page, quiet hovers. */
+/* Sidebar rows: 8px pills, brand-washed current row with an accent rail. */
 #root aside [class*="rail_groupLabel"] {
-	color: color-mix(in srgb, var(--semantic-color-text-secondary) 86%, transparent);
+	color: var(--semantic-color-text-secondary);
 	font-size: 0.6875rem;
 	font-weight: 600;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.09em;
 	line-height: 1.4;
 	text-transform: uppercase;
 }
 
 #root aside [class*="rail_line"] {
-	border-radius: 10px;
+	border-radius: 8px;
 	transition:
-		background-color 0.16s ease,
-		color 0.16s ease,
-		box-shadow 0.16s ease;
+		background-color 0.15s ease,
+		color 0.15s ease,
+		box-shadow 0.15s ease;
 }
 
 #root aside [class*="rail_line"]:hover {
@@ -1165,12 +1176,9 @@ html {
 }
 
 #root aside [class*="rail_line"]:has(a[aria-current="page"]) {
-	background-color: var(--hyp-sidebar-active);
-	background-image: linear-gradient(90deg, var(--hyp-sidebar-active-tint) 0%, transparent 72%);
-	box-shadow:
-		inset 2px 0 0 var(--hyp-accent),
-		inset 0 0 0 1px var(--hyp-sidebar-active-border),
-		0 1px 2px rgb(0 0 0 / 0.05);
+	background-color: transparent;
+	background-image: var(--hyp-brand-wash);
+	box-shadow: inset 2.5px 0 0 var(--hyp-brand-bar);
 }
 
 #root aside [class*="rail_line"]:has(a[aria-current="page"]) [class*="rail_name"] {
@@ -1180,13 +1188,13 @@ html {
 
 #root aside [class*="rail_meta"],
 #root aside [class*="rail_sessionTime"] {
-	color: color-mix(in srgb, var(--hyp-text-secondary) 88%, transparent);
+	color: var(--hyp-text-secondary);
 	font-variant-numeric: tabular-nums;
 }
 
 #root aside [class*="icon-button-module_root"],
 #root aside [class*="sidebar-module_trigger"] {
-	border-radius: 9px;
+	border-radius: 8px;
 	transition:
 		background-color 0.14s ease,
 		color 0.14s ease;
@@ -1197,13 +1205,34 @@ html {
 	background-color: var(--hyp-ghost-neutral-hover);
 }
 
-/* Tabs: quiet paper cards with an accent hairline. */
+/* The one loud element: the sidebar New action wears the ReactorPro CTA gradient
+   (violet → blue in light, amber → orange → rose in dark). */
+#root aside [class*="rail_newAction"] {
+	background-image: var(--hyp-cta-gradient);
+	border-radius: 10px;
+	box-shadow: var(--hyp-cta-shadow);
+	color: #ffffff;
+	transition:
+		box-shadow 0.16s ease,
+		background-color 0.16s ease;
+}
+
+#root aside [class*="rail_newAction"] * {
+	color: #ffffff;
+}
+
+#root aside [class*="rail_newAction"]:hover {
+	background-color: transparent;
+	box-shadow: var(--hyp-cta-shadow-hover);
+}
+
+/* Tabs: lifted cards with a brand hairline under the active one. */
 #root [class*="tab_bar_band"] {
 	border-bottom: 1px solid var(--hyp-border-edge);
 }
 
 #root [class*="tab_bar_tab"] {
-	border-radius: 10px;
+	border-radius: 9px;
 	transition:
 		background-color 0.15s ease,
 		color 0.15s ease,
@@ -1211,11 +1240,10 @@ html {
 }
 
 #root [class*="tab_bar_tab"][data-active] {
-	background: var(--hyp-surface);
+	background: var(--hyp-card-bg);
 	box-shadow:
 		inset 0 0 0 1px var(--hyp-border-edge),
-		0 1px 2px rgb(0 0 0 / 0.05),
-		0 6px 16px -12px rgb(0 0 0 / 0.22);
+		0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 #root [class*="tab_bar_tabButton"]:hover {
@@ -1223,12 +1251,12 @@ html {
 }
 
 #root [class*="tabs-module_indicator"] {
-	background: var(--hyp-accent-gradient);
+	background: var(--hyp-brand-gradient);
 	border-radius: var(--semantic-dimension-radius-full);
 	height: 2px;
 }
 
-/* Buttons and chips: softer radii and gentle state transitions. */
+/* Buttons and chips: 10px buttons, pill chips on the surface scale. */
 #root [class*="button-module_root"] {
 	border-radius: 10px;
 	transition:
@@ -1240,7 +1268,7 @@ html {
 
 #root [class*="chip-module_root"] {
 	background-color: var(--hyp-chip-bg);
-	border: 1px solid var(--hyp-border-edge);
+	border: 1px solid transparent;
 	border-radius: 999px;
 	transition:
 		background-color 0.15s ease,
@@ -1249,7 +1277,6 @@ html {
 
 #root [class*="chip-module_root"]:hover {
 	background-color: var(--hyp-chip-bg-hover);
-	border-color: var(--hyp-border-hover);
 }
 
 #root [class*="copy-button-module_button"] {
@@ -1263,10 +1290,9 @@ html {
 
 #root [class*="copy-button-module_button"]:hover {
 	background-color: var(--hyp-ghost-hover);
-	border-color: var(--hyp-border-edge);
 }
 
-/* Reading surface: 15px/1.62 Gellix, clearer headings, cobalt markers and quotes. */
+/* Reading surface: Gellix 15px/1.62, brand-red markers, quotes and links. */
 #root [class*="prose-module_root"] {
 	--semantic-typography-prose-primary-font-size: 0.9375rem;
 	--semantic-typography-prose-primary-line-height: 1.62;
@@ -1275,7 +1301,7 @@ html {
 
 #root [class*="prose-module_root"] :is(h1, h2, h3, h4) {
 	font-weight: 600;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.018em;
 }
 
 #root [class*="prose-module_root"] h1 {
@@ -1304,8 +1330,8 @@ html {
 
 #root [class*="prose-module_root"] a {
 	color: var(--semantic-color-text-link);
-	text-decoration-color: color-mix(in srgb, var(--hyp-link) 42%, transparent);
-	text-decoration-thickness: 1.5px;
+	text-decoration-color: color-mix(in srgb, var(--hyp-link) 45%, transparent);
+	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
 	transition:
 		color 0.14s ease,
@@ -1313,7 +1339,6 @@ html {
 }
 
 #root [class*="prose-module_root"] a:hover {
-	color: var(--hyp-accent);
 	text-decoration-color: currentColor;
 }
 
@@ -1322,24 +1347,24 @@ html {
 }
 
 #root [class*="prose-module_root"] li::marker {
-	color: color-mix(in srgb, var(--hyp-accent) 75%, var(--hyp-text-secondary));
+	color: var(--hyp-brand-bar);
 }
 
 #root [class*="prose-module_root"] blockquote {
-	background: linear-gradient(135deg, color-mix(in oklab, var(--hyp-accent) 8%, transparent), transparent 78%);
+	background: var(--hyp-brand-wash-soft);
 	border-inline-start: 0;
-	border-radius: 12px;
-	box-shadow: inset 2px 0 0 var(--hyp-accent);
+	border-radius: 0 10px 10px 0;
+	box-shadow: inset 2.5px 0 0 var(--hyp-brand-bar);
 	color: var(--semantic-color-text-secondary);
 	margin-inline: 0;
-	padding: 0.7rem 1rem 0.7rem 1.05rem;
+	padding: 0.65rem 1rem 0.65rem 1.05rem;
 }
 
 #root [class*="prose-module_root"] hr {
 	border-color: var(--semantic-color-border-secondary);
 }
 
-/* Inline code, code blocks and tables: paper chips, framed blocks, crisp headers. */
+/* Inline code, code blocks and tables: neutral monochrome frames. */
 #root [class*="inline-code-module_root"] {
 	background: var(--hyp-code-bg);
 	border: 1px solid var(--hyp-code-border);
@@ -1354,7 +1379,7 @@ html {
 #root [class*="code-snippet-module_root"] {
 	background: var(--hyp-code-bg);
 	border: 1px solid var(--hyp-code-border);
-	border-radius: 14px;
+	border-radius: 12px;
 	box-shadow: var(--hyp-card-shadow);
 	overflow: hidden;
 }
@@ -1392,7 +1417,7 @@ html {
 #root [class*="table-module_container"] {
 	background: var(--hyp-elevated);
 	border: 1px solid var(--hyp-code-border);
-	border-radius: 14px;
+	border-radius: 12px;
 	box-shadow: var(--hyp-card-shadow);
 	overflow: auto;
 	padding: 0;
@@ -1427,12 +1452,24 @@ html {
 	background: var(--hyp-table-hover);
 }
 
-/* Chat: cobalt-washed user bubbles, tabular timestamps, lifted file cards. */
+/* Chat: ReactorPro brand-red gradient user bubbles (white text, soft glow). */
 #root [class*="message-module_bubble"] {
-	background: var(--hyp-bubble-bg);
+	background-color: transparent;
+	background-image: var(--hyp-bubble-bg);
 	border: 1px solid var(--hyp-bubble-border);
-	border-radius: 18px 18px 6px 18px;
+	border-radius: 16px 16px 6px 16px;
 	box-shadow: var(--hyp-bubble-shadow);
+	color: #ffffff;
+}
+
+#root [class*="message-module_bubble"] * {
+	color: #ffffff;
+}
+
+#root [class*="message-module_bubble"] [class*="inline-code-module_root"] {
+	background: rgb(255 255 255 / 0.16);
+	border-color: rgb(255 255 255 / 0.24);
+	color: #ffffff;
 }
 
 #root [class*="message-module_info"],
@@ -1441,7 +1478,7 @@ html {
 }
 
 #root [class*="message-module_status"] {
-	color: color-mix(in srgb, var(--hyp-text-secondary) 90%, transparent);
+	color: var(--hyp-text-secondary);
 	font-size: 0.8125rem;
 	letter-spacing: 0.005em;
 }
@@ -1449,7 +1486,7 @@ html {
 #root [class*="file-card-module_root"] {
 	background: var(--hyp-card-bg);
 	border: 1px solid var(--hyp-border-edge);
-	border-radius: 14px;
+	border-radius: 12px;
 	box-shadow: var(--hyp-card-shadow);
 	transition:
 		border-color 0.16s ease,
@@ -1458,15 +1495,15 @@ html {
 }
 
 #root [class*="file-card-module_root"]:hover {
-	border-color: color-mix(in srgb, var(--hyp-accent) 32%, var(--hyp-border-soft));
+	border-color: var(--hyp-border-hover);
 	box-shadow: var(--hyp-card-shadow-hover);
 }
 
-/* Composer: a floating paper field with a cobalt bloom on focus and a gradient send key. */
+/* Composer: a lifted card with a neutral focus ring; monochrome Send key. */
 #root [class*="composer-module_inputGroup"] {
 	background: var(--hyp-composer-bg);
 	border: 1px solid var(--hyp-composer-border);
-	border-radius: 18px;
+	border-radius: 16px;
 	box-shadow: var(--hyp-composer-shadow);
 	transition:
 		border-color 0.18s ease,
@@ -1479,27 +1516,25 @@ html {
 }
 
 #root [class*="composer-module_inputGroup"]:focus-within {
-	background: var(--hyp-surface);
-	border-color: color-mix(in srgb, var(--hyp-accent) 55%, var(--hyp-border));
+	background: var(--hyp-composer-bg);
+	border-color: var(--hyp-focus-ring);
 	box-shadow:
-		0 0 0 var(--semantic-dimension-border-width-focus-halo) var(--hyp-focus-accent-halo),
-		0 18px 44px -24px var(--hyp-accent-heavy-shadow),
+		0 0 0 var(--semantic-dimension-border-width-focus-halo) var(--hyp-focus-halo),
 		var(--hyp-composer-shadow);
 }
 
 #root button[aria-label="Send"]:not(:disabled) {
-	background-image: var(--hyp-accent-gradient);
-	box-shadow:
-		0 2px 10px -2px var(--hyp-send-shadow),
-		inset 0 1px 0 rgb(255 255 255 / 0.35);
-	color: var(--hyp-on-send);
-	transition: box-shadow 0.18s ease;
+	background-color: var(--hyp-accent);
+	background-image: none;
+	box-shadow: none;
+	color: var(--hyp-on-accent);
+	transition:
+		background-color 0.16s ease,
+		color 0.16s ease;
 }
 
 #root button[aria-label="Send"]:not(:disabled):hover {
-	box-shadow:
-		0 6px 18px -4px var(--hyp-send-shadow),
-		inset 0 1px 0 rgb(255 255 255 / 0.45);
+	background-color: var(--hyp-accent-hover);
 }
 
 #root [class*="composer-module_controls"] button {
@@ -1514,7 +1549,7 @@ html {
 	background-color: var(--hyp-ghost-neutral-hover);
 }
 
-/* Native polish: selection wash, caret and quiet scrollbars. */
+/* Native polish: neutral selection wash, brand caret, quiet scrollbars. */
 ::selection {
 	background: var(--hyp-selection-bg);
 	color: var(--hyp-selection-fg);
@@ -1556,10 +1591,16 @@ html {
 	background-color: var(--semantic-color-border-primary);
 }
 
+/* Dock line: the fade above the composer paints the page colour so the page stays seamless. */
+#root [class*="coding_dockLine"]::before {
+	background: var(--hyp-content);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	#root [class*="composer-module_inputGroup"],
 	#root [class*="file-card-module_root"],
 	#root aside [class*="rail_line"],
+	#root aside [class*="rail_newAction"],
 	#root aside [class*="icon-button-module_root"],
 	#root aside [class*="sidebar-module_trigger"],
 	#root [class*="tab_bar_tab"],
@@ -1572,9 +1613,4 @@ html {
 	#root [class*="composer-module_controls"] button {
 		transition: none;
 	}
-}
-
-/* Dock line: the fade above the composer paints the content paper so the glow cut is invisible. */
-#root [class*="coding_dockLine"]::before {
-	background: var(--hyp-content);
 }

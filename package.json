@@ -1,7 +1,7 @@
 {
 	"name": "hyp-aesthetic",
-	"version": "0.5.0",
-	"description": "Atelier — Vellum & Ink theme plus Sidebar Projects features for Pi Roam: Gellix typography, warm porcelain light and midnight ink dark palettes, cobalt accents, satin panels and a calmer reading rhythm, with private project tags and filters, pinning, project sorting and compact project/chat menus.",
+	"version": "0.6.0",
+	"description": "Atelier — Reactor theme plus Sidebar Projects features for Pi Roam: ReactorPro's monochrome surfaces (grey page / hard black) with red → orange brand contrast, brand-gradient bubbles, orange-washed active rows and the gradient New CTA, Gellix typography, private project tags and filters, pinning, project sorting and compact project/chat menus.",
 	"keywords": [
 		"pi-roam",
 		"pi-roam-plugin",

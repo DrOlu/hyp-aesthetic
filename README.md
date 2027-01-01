@@ -1,6 +1,6 @@
 # Atelier
 
-Atelier — the **Vellum & Ink** theme for Pi Roam: a tactile, editorial refresh with Gellix typography, warm porcelain paper in light, midnight ink in dark, cobalt accents, satin side panels and a calmer reading rhythm. Rooted in the clean OpenShip language.
+Atelier — the **Reactor** theme for Pi Roam: ReactorPro's monochrome surface system with its red → orange contrast. Grey page, white lifted cards and a shaded rail in light; hard black page, lifted cards and an #222 rail in dark — plus brand-gradient user bubbles, orange-washed active rows, brand-red links and the one loud gradient for New. Gellix typography throughout.
 
 Atelier retunes Pi Roam's design tokens and layers panel, component and typography rules through its web facet. Host layouts and Elanor components remain intact: layered surfaces, rounded controls, quiet dividers and Gellix everywhere.
 
@@ -15,13 +15,13 @@ Atelier retunes Pi Roam's design tokens and layers panel, component and typograp
 
 ## What it changes
 
-### Vellum & Ink palette (0.5.0)
-- **Light ("Vellum"):** `#f5f2ec` warm canvas, `#fcfbf9` main pane with a faint cobalt and amber glow at the top and a 22px dot grain, `#efebe3` satin side panels with a `#dbd4c8` edge, white raised cards, `#f2eee6` filled fields, ink `#1b1a17` text, cobalt `#3f3ad8` primary actions and a `#d9d8ff` selection wash.
-- **Dark ("Ink"):** `#07070b` canvas, `#0b0c11` main pane with a cobalt glow and dot grain, `#12141c` side panels with a `#232633` edge, `#14161e` surfaces, periwinkle `#a9b6ff` primary/selected controls with `#0a0c1a` text and `#181a23` filled fields.
-- **Status colours:** emerald `#0d7a54` / `#3dd68c`, amber `#a35c05` / `#f5c044`, red `#c6322f` / `#fb7a80`, cobalt links `#2f46c8` / `#8fb4ff`.
-- **Depth:** layered card, popup and composer shadows with hairline edges and inner highlights; a cobalt-to-sky gradient on the Send key and tab indicator.
-- **Geometry:** 10–14px controls and cards, 18px composer and large surfaces; elanor popups keep layered elevation and pill controls.
-- **Side panels:** kept visually separate from the main pane on wide screens; narrow layouts that hide the sidebar keep the full-width main pane.
+### Reactor palette (0.6.0)
+- **Light:** `#f9f9f9` grey page and main pane, `#ffffff` lifted cards, `#e2e2e2` shaded rail with a `#c9c9c9` edge, `#f1f1f1` filled fields, `#1a1a1a` ink text, monochrome `#171717` primary actions, brand-red links `#c61c10`, and ReactorPro red → orange brand stops `hsl(4 85% 46%)` → `hsl(8 88% 50%)` → `hsl(16 90% 52%)`.
+- **Dark:** `#000000` hard-black page, `#0d0d0d` lifted cards, `#161616` elevated surfaces, `#222222` rail with a `#303030` edge, `#1a1a1a` filled fields, `#f2f2f2` text, monochrome `#ffffff` primary actions, lifted orange links `#f9652f`, and lifted brand stops `hsl(4 90% 52%)` → `hsl(9 92% 56%)` → `hsl(16 94% 58%)`.
+- **Status colours:** emerald `#047857` / `#34d399`, amber `#b45309` / `#fbbf24`, red `#cc1e1e` / `#f87171`.
+- **Selection:** neutral — near-black ink on light, light on black in dark (no accent tint), like ReactorPro.
+- **Geometry:** 8–10px rows/buttons, 12px cards, 16px composer and bubbles.
+- **Side panels:** shaded a full step off the page (#e2e2e2 light, #222 dark), with a soft sheen and hairline edge; narrow layouts that hide the sidebar keep the full-width main pane.
 
 ### Font: Gellix
 - **Gellix** (OpenShip's interface font, from `cdn.oblien.com/fonts`) is bundled offline in `fonts/` at weights 400, 500, 600 and 700 and loaded through `FontFace` with `?url` assets.
@@ -29,13 +29,14 @@ Atelier retunes Pi Roam's design tokens and layers panel, component and typograp
 - Controls and labels: 14px Gellix 500; supporting metadata: 13px; body 16px Gellix 400; assistant replies 15px at 1.62 line height; secondary prose 14px; inline code 12px; code blocks 13px.
 - Code keeps the OpenShip mono stack: JetBrains Mono → Fira Code → Niphra Mono → Menlo.
 
-### Vellum & Ink facelift (0.5.0)
-- **Canvas and chrome:** warm paper in light, midnight ink in dark, with a top-only cobalt/amber glow and a faint 22px dot grain; hairline header band; satin side panels with a cobalt top aura and layered shadow.
-- **Sidebar:** 10px row pills, an inset cobalt accent rail and tinted ring on the current page, tabular metadata, softer icon buttons.
-- **Tabs, buttons and chips:** paper-card active tabs with hairline ring and soft shadow; 10px button radii; pill chips with hover; copy buttons with hairline hover.
-- **Reading surface:** Gellix 15px/1.62 prose; clearer h1–h4 scale; cobalt list markers; gradient-washed blockquotes with an accent bar; underlined-on-hover links; framed 14px code blocks with an uppercase header strip and paper inline-code chips; rounded 14px tables with crisp uppercase headers.
-- **Chat and composer:** cobalt-washed user bubbles with an asymmetric corner and soft glow; floating paper composer with a cobalt focus bloom; gradient Send key with inset highlight; reduced-motion users still get no transitions.
-- **Fixes:** the dock-line fade above the composer now paints the content paper so the glow cut stays invisible; three-layer background sizing lets the dot grain repeat without stretching the glow.
+### Reactor facelift (0.6.0)
+- **Monochrome planes:** flat `#f9f9f9` page in light and hard `#000` page in dark, with only a whisper of warm brand glow at the top; cards and composer lift by fill, not borders.
+- **Brand-red contrast:** user bubbles carry the ReactorPro red → orange gradient with white text, white inline-code chips and a soft brand glow; active sidebar rows get an orange wash plus a 2.5px accent rail; list markers, blockquote bars and links wear the brand red; the dock-line fade paints the page colour so it stays seamless.
+- **The one loud element:** the sidebar New action wears the ReactorPro CTA gradient — violet → blue in light, amber → orange → rose in dark — with white text and a soft glow.
+- **Sidebar:** 8px row pills, tabular metadata, quiet icon buttons, shaded rail with sheen and hairline edge.
+- **Tabs, buttons and chips:** lifted active tabs with a hairline ring, brand-gradient indicator hairline, 10px button radii, pill chips on the surface scale, copy buttons with ghost hover.
+- **Reading surface:** Gellix 15px/1.62 prose; clearer h1–h4 scale; transparent-selection; neutral inline-code chips, framed 12px code blocks with an uppercase header strip, rounded 12px tables with crisp uppercase headers.
+- **Composer and Send:** lifted card with a neutral focus ring; Send is monochrome (near-black in light, white in dark) like ReactorPro's primary; reduced-motion users get no transitions.
 
 ### Studio polish (0.3.0)
 - **Sidebar eyes:** tiny uppercase letter-spaced group labels, soft neutral selected pills with hairline ring, quieter hover states and rounded icon buttons.

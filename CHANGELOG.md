@@ -1,3 +1,11 @@
+## [0.6.0] — 2027-01-01
+
+- **Reactor facelift — ReactorPro theme & orange contrast**: light returns to the OpenShip/ReactorPro monochrome system (grey `#f9f9f9` page, white cards, `#e2e2e2` shaded rail, `#1a1a1a` ink, monochrome `#171717` primary); dark is hard black (`#000` page, `#0d0d0d` lifted cards, `#161616` elevated, `#222` rail, white primary). Contrast pairs re-checked for AAA/AA.
+- **ReactorPro red → orange brand**: user bubbles wear the brand gradient (`hsl(4 85% 46%) → hsl(16 90% 52%)`, lifted in dark) with white text, soft glow and white inline-code chips; active sidebar rows carry an orange gradient wash with a 2.5px brand rail; links, list markers and blockquote bars are brand red/orange; selection is neutral like ReactorPro.
+- **Loud CTA**: the sidebar New action wears the ReactorPro gradient — violet → blue in light, amber → orange → rose in dark — with white text and glow.
+- **Chrome**: flat page with a whisper of warm top glow; 8px rail pills; lifted tabs with brand-gradient indicator hairline; 10px buttons; pill chips; neutral code blocks/tables; lifted composer with neutral focus ring; monochrome Send key.
+- **Tests/docs**: palette updated in `contract.ts`; theme, sidebar and page suites re-run; README rewritten for the Reactor palette and facelift.
+
 ## [0.5.0] — 2027-01-01
 
 - **Vellum & Ink facelift**: light is now warm porcelain ("Vellum", `#f5f2ec` canvas, `#fcfbf9` pane, `#efebe3` sidebar, ink text, cobalt `#3f3ad8` accent); dark is midnight ink ("Ink", `#07070b` canvas, `#0b0c11` pane, `#12141c` sidebar, `#14161e` surfaces, periwinkle `#a9b6ff` accent). Contrast pairs re-checked for WCAG AAA/AA.
